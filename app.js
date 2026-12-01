@@ -1,3 +1,4 @@
+const FREEB_CACHE_V = '20261201-1';
 /* FreeB app — styles.css needs: .logo-free, .bee-body, .wing, .wing-l, .wing-r, .bee-trail,
    .map-shell, .map-shell.map-fs, #leaflet-map, .map-toolbar, .sources-strip, .ev-badges,
    .badge, .section-hdr, .demo-toggle */
@@ -1343,7 +1344,7 @@ document.addEventListener('change', (e) => {
 async function boot() {
   loadLoc();
   try {
-    const res = await fetch('events.json');
+    const res = await fetch(`events.json?v=${FREEB_CACHE_V}`);
     S.evData = await res.json();
     PLACES = S.evData.places || {};
     const ok = (S.evData?.residences || []).some((r) => r.id === S.loc);
