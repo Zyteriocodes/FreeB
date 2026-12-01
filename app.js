@@ -85,7 +85,26 @@ function dormPt() {
 const $ = (s) => document.querySelector(s);
 const cl = (id) => C.find((c) => c.id === id);
 const gv = (id) => G.find((g) => g.id == id);
-const evById = (id) => activeEvents().find((e) => e.id === id) || (S.evData?.events || []).find((e) => e.id === id);
+function loadSubmittedEvents() {
+  try {
+    const raw = localStorage.getItem('freeb-submitted-events');
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+function saveSubmittedEvents(list) {
+  try {
+    localStorage.setItem('freeb-submitted-events', JSON.stringify(list));
+  } catch {}
+}
+function eventCatalog() {
+  const map = new Map();
+  (S.evData?.events || []).forEach((e) => map.set(e.id, e));
+  loadSubmittedEvents().forEach((e) => map.set(e.id, e));
+  return [...map.values()];
+}
+const evById = (id) => eventCatalog().find((e) => e.id === id);
 
 const J = '#1A1917';
 const H = '#E8A800';
@@ -114,6 +133,9 @@ const bee = `<svg class="logo-bee-svg" viewBox="0 0 56 44" aria-hidden="true">
 </svg>`;
 
 const logo = `<div class="logo"><span class="logo-free">Free</span><span class="logo-mark">B</span>${bee}</div>`;
+const logoHero = `<div class="logo logo--hero"><span class="logo-free">Free</span><span class="logo-mark">B</span>${bee}</div>`;
+const CORE_STATEMENT =
+  'FreeB uniquely combines free item giveaways with exploring meaningful opportunities and clubs for first-year students on Grounds.';
 const heart = (on) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.7A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z"/></svg>`;
 const themeBtn = `<button type="button" class="icon" data-a="theme" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>`;
 
@@ -216,9 +238,8 @@ const stat = (g) => {
 const wk = (g) => walk(g) + ' min walk';
 
 function activeEvents() {
-  const all = S.evData?.events || [];
   const now = Date.now();
-  return all.filter((e) => {
+  return eventCatalog().filter((e) => {
     if (e.end) {
       const end = new Date(e.end).getTime();
       if (!Number.isNaN(end) && end < now) return false;
@@ -226,16 +247,40 @@ function activeEvents() {
     return true;
   });
 }
+function eventTags(e) {
+  return e.tags || [];
+}
 function activeResources() {
   return S.evData?.resources || [];
 }
-const EV_CATS = ['All', 'Food', 'Drinks', 'Giveaways', 'Social', 'Clubs', 'Volunteering', 'Arts', 'Career'];
+const EV_CATS = [
+  'All',
+  'Free food',
+  'Giveaways',
+  'Free only',
+  'Winter & holidays',
+  'Club events',
+  'Social',
+  'Career',
+  'Volunteering',
+  'Arts & music',
+  'Sports',
+  'Off Grounds',
+  'Paid'
+];
 function evCatMatch(e) {
-  if (S.evCat === 'All') return true;
-  if (S.evCat === 'Giveaways') return e.freeItems === true;
-  if (S.evCat === 'Food') return e.category === 'Food' || e.freeItems === true;
-  if (S.evCat === 'Drinks') return e.category === 'Drinks';
-  return e.category === S.evCat;
+  const f = S.evCat;
+  if (f === 'All') return true;
+  if (f === 'Free food') return e.freeItems === true;
+  if (f === 'Giveaways') return e.freeItems === true;
+  if (f === 'Free only') return e.freeAdmission === true && e.paidAdmission !== true;
+  if (f === 'Paid') return e.paidAdmission === true || e.freeAdmission === false;
+  if (f === 'Winter & holidays') return eventTags(e).some((t) => t === 'winter' || t === 'holiday');
+  if (f === 'Off Grounds') return e.offGrounds === true || eventTags(e).includes('off-grounds');
+  if (f === 'Club events') return e.category === 'Clubs' || eventTags(e).includes('clubs');
+  if (f === 'Arts & music') return e.category === 'Arts' || eventTags(e).includes('music');
+  if (f === 'Sports') return e.category === 'Sports' || eventTags(e).includes('sports');
+  return e.category === f;
 }
 const CAT_ART = {
   Food: `<svg viewBox="0 0 48 48"><path d="M8 20h32v4H8zM14 12v24M22 12v24M30 12v24" stroke="#E8A800" stroke-width="3" fill="none"/></svg>`,
@@ -247,10 +292,14 @@ const CAT_ART = {
   Opportunity: `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="14" stroke="#E8A800" stroke-width="3" fill="none"/><path d="M24 14v10l6 6" stroke="#1A1917" stroke-width="2"/></svg>`,
   default: `<svg viewBox="0 0 48 48"><rect x="10" y="10" width="28" height="28" rx="6" fill="#F5F0E4" stroke="#E8E2D6"/></svg>`
 };
+function catSlug(c) {
+  return (c || 'other').replace(/\s+/g, '-').toLowerCase();
+}
 function eventArt(e) {
   const local = e.imageLocal ? `assets/${e.imageLocal}` : null;
   const cat = CAT_ART[e.category] || CAT_ART.default;
-  const fb = `<div class="ev-fallback">${cat}</div>`;
+  const slug = catSlug(e.category);
+  const fb = `<div class="ev-fallback winter-art cat-${slug}">${cat}</div>`;
   if (local) return `<img src="${local}" alt="" loading="lazy" onerror="this.style.display='none'">${fb}`;
   if (e.image) return `<img src="${e.image}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">${fb}`;
   return fb;
@@ -282,29 +331,29 @@ function evSearchMatch(e, q) {
 
 function evCard(e) {
   const w = evWalk(e);
-  const walkLbl = w != null ? `Est. ${w} min walk` : '';
+  const walkLbl = w != null ? `${w} min` : '';
   const place = placeOf(e);
   const saved = S.evSaved.has(e.id);
-  const badges = [
-    e.freeAdmission === true ? '<span class="badge">Free admission</span>' : '',
-    e.freeItems === true ? '<span class="badge">Free food / swag</span>' : ''
-  ]
-    .filter(Boolean)
-    .join('');
-  return `<article class="card" data-a="ev" data-v="${e.id}">
+  const slug = catSlug(e.category);
+  const perks = [e.freeItems ? 'Free food' : '', e.freeAdmission && !e.paidAdmission ? 'Free admission' : '', e.costNote].filter(Boolean).join(' · ');
+  const tip = e.submitted ? '<span class="cat-pill submitted">Community tip · this device only</span>' : '';
+  return `<article class="card ev-card cat-${slug}" data-a="ev" data-v="${e.id}">
 <div class="art">${eventArt(e)}</div>
 <div class="b">
 <div class="row">
-<div>
-<p class="eyebrow">${e.category}${e.featured ? ' · featured' : ''}</p>
+<div class="ev-head">
+${tip}<span class="cat-pill">${e.category || 'Event'}</span>
 <h3>${e.title}</h3>
 </div>
 <button type="button" class="heart ${saved ? 'on' : ''}" data-a="evsave" data-v="${e.id}" aria-label="Save event">${heart(saved)}</button>
 </div>
 <p class="club">${e.org}</p>
-<p class="meta">${place?.name || ''}${place && walkLbl ? ' · ' : ''}${walkLbl}</p>
-<p class="sm mut" style="margin-top:6px">${evTimeLabel(e)}</p>
-${badges ? `<div class="ev-badges" style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${badges}</div>` : ''}
+<div class="ev-meta">
+${place?.name ? `<p class="ev-meta-row"><span class="ev-meta-k">Where</span><span>${place.name}${walkLbl ? ` · ${walkLbl}` : ''}</span></p>` : walkLbl ? `<p class="ev-meta-row"><span class="ev-meta-k">Walk</span><span>${walkLbl}</span></p>` : ''}
+<p class="ev-meta-row"><span class="ev-meta-k">When</span><span>${evTimeLabel(e)}</span></p>
+${perks ? `<p class="ev-meta-row"><span class="ev-meta-k">Perks</span><span>${perks}</span></p>` : ''}
+</div>
+<span class="card-cta">View event</span>
 </div></article>`;
 }
 
@@ -361,6 +410,30 @@ function filteredEvents() {
     .sort((a, b) => (evWalk(a) ?? 999) - (evWalk(b) ?? 999));
 }
 
+function featuredSpotlight() {
+  const now = Date.now();
+  const top = activeEvents()
+    .filter((e) => (e.featurePriority || 0) > 0 || e.featured)
+  .filter((e) => !e.end || new Date(e.end).getTime() >= now)
+    .sort((a, b) => (b.featurePriority || 0) - (a.featurePriority || 0))[0];
+  if (!top) return '';
+  const w = evWalk(top);
+  const place = placeOf(top);
+  const art = top.imageLocal
+    ? `<img src="assets/${top.imageLocal}" alt="" loading="lazy">`
+    : eventArt(top);
+  return `<section class="featured-spotlight" data-a="ev" data-v="${top.id}">
+<div class="featured-spotlight-art">${art}</div>
+<div class="featured-spotlight-body">
+<p class="hero-season">Featured on Grounds</p>
+<h2 class="featured-spotlight-title">${top.title}</h2>
+<p class="sm">${top.org}</p>
+<p class="sm mut">${evTimeLabel(top)}${place ? ` · ${place.name}` : ''}${w != null ? ` · ${w} min walk` : ''}</p>
+<p class="sm">${top.description || ''}</p>
+<button type="button" class="btn hero-btn" style="width:auto;margin-top:10px" data-a="ev" data-v="${top.id}">Event details</button>
+</div></section>`;
+}
+
 function homeEventsSections() {
   const all = filteredEvents();
   const wmEvs = S.wm ? all.filter((e) => evWalk(e) == null || evWalk(e) <= S.wm) : all;
@@ -370,7 +443,10 @@ function homeEventsSections() {
       ? `<p class="sm mut alt-walk">Nothing within ${S.wm} min — showing nearby alternatives.</p>`
       : '';
 
-  const seen = new Set();
+  const spotEv = activeEvents()
+    .filter((e) => (e.featurePriority || 0) > 0 || e.featured)
+    .sort((a, b) => (b.featurePriority || 0) - (a.featurePriority || 0))[0];
+  const seen = new Set(spotEv ? [spotEv.id] : []);
   const take = (arr, limit) => {
     const out = [];
     for (const e of arr) {
@@ -381,8 +457,10 @@ function homeEventsSections() {
     }
     return out;
   };
-  const sec = (title, items) =>
-    items.length ? `<h2 class="section-hdr">${title}</h2>${items.map(evCard).join('')}` : '';
+  const sec = (tag, title, items) =>
+    items.length
+      ? `<section class="section-block"><h2 class="section-hdr"><span class="grounds-tag">${tag}</span>${title}</h2><div class="card-grid">${items.map(evCard).join('')}</div></section>`
+      : '';
 
   const dated = (list) => list.filter((e) => e.start && !Number.isNaN(new Date(e.start)));
   const food = take(evs.filter((e) => e.freeItems === true), 8);
@@ -404,13 +482,14 @@ function homeEventsSections() {
     12
   );
 
-  let html = altNote;
-  html += sec('Free food & giveaways', food);
-  html += sec('Happening today', today);
-  html += sec('This week on Grounds', week);
-  html += sec('Clubs worth discovering', clubs);
-  html += sec(`Near ${locLabel()}`, near);
-  html += sec('Upcoming opportunities', future);
+  const nearTitle = S.locMode === 'gps' && S.userLatLng ? 'Near You' : 'Near Your Dorm';
+  let html = featuredSpotlight() + altNote;
+  html += sec('Today', 'Happening Today', today);
+  html += sec('Around Grounds', nearTitle, near);
+  html += sec('Free finds', 'Free Food & Giveaways', food);
+  html += sec('On Grounds', 'This Week on Grounds', week);
+  html += sec('Discover', 'Clubs Worth Discovering', clubs);
+  html += sec('Opportunities', 'You Should Know About', future);
   if (!seen.size) html += '<p class="mut">No matching campus events. Try All distances or another category.</p>';
   return html;
 }
@@ -418,13 +497,13 @@ function homeEventsSections() {
 function resourcesBlock() {
   const rs = activeResources();
   if (!rs.length) return '';
-  return `<h2 class="section-hdr">Campus resources & ongoing links</h2>
+  return `<section class="section-block"><h2 class="section-hdr"><span class="grounds-tag">Resources</span>Campus links & ongoing opportunities</h2>
 <div class="resource-list">${rs
     .map(
       (r) =>
         `<a class="resource-card" href="${r.sourceUrl || r.url}" target="_blank" rel="noopener"><strong>${r.title}</strong><span class="sm mut">${r.description || r.org || ''}</span></a>`
     )
-    .join('')}</div>`;
+    .join('')}</div></section>`;
 }
 
 function residencesFiltered() {
@@ -506,30 +585,56 @@ ${S.evData?.lastUpdated ? `<p class="sm mut" style="margin-top:8px">Updated ${S.
 </div>`;
 }
 
+function homeHero() {
+  return `<section class="home-hero" aria-label="Winter on Grounds">
+<span class="hero-garland" aria-hidden="true"></span>
+<img class="hero-photo" src="assets/uva-rotunda-winter.jpg" alt="The Rotunda and Lawn at UVA in winter snow" width="2640" height="1865" fetchpriority="high" decoding="async">
+<div class="hero-overlay"></div>
+<div class="hero-snow" aria-hidden="true"></div>
+<div class="hero-inner">
+<p class="hero-season">Winter on Grounds</p>
+<h1 class="hero-title">Find something free. Discover something new.</h1>
+<p class="hero-lede">There's more to discover on Grounds — events, clubs, and giveaways for first-years.</p>
+<div class="hero-actions">
+<button type="button" class="btn hero-btn" data-a="scroll-events">What's free today?</button>
+<button type="button" class="btn ghost hero-btn on-dark" data-a="tab" data-v="map">Explore map</button>
+</div>
+<p class="hero-photo-credit sm">Campus photo: Rotunda in snow · CC BY-SA (Wikimedia Commons)</p>
+</div>
+</section>
+<p class="core-statement">${CORE_STATEMENT}</p>`;
+}
+
 function home() {
   const demoBlock = S.demoMode
   ? `<p class="demo">Simulated demo — giveaways and quantities are for class presentation only.</p>
-<h2>Demo giveaways</h2>
+<h2 class="section-hdr"><span class="grounds-tag">Demo</span>Giveaways on Grounds</h2>
 <div class="filters">${['All', 'Food', 'Drinks', 'Gear']
       .map((c) => `<button type="button" class="chip ${S.cat == c ? 'on' : ''}" data-a="cat" data-v="${c}">${c}</button>`)
       .join('')}<button type="button" class="chip ${S.savedOnly ? 'on' : ''}" data-a="sv">Saved (${S.saved.size})</button></div>
-<div id="demo-list">${list()}</div>`
+<div id="demo-list" class="card-grid">${list()}</div>`
     : '';
 
-  return `<header class="hdr">${logo}<div class="hdr-r">${locationPicker()}${themeBtn}</div></header>
-<h1>Free on Grounds</h1><p class="mut">Real campus events with free admission or swag — plus optional demo giveaways.</p>
-<div class="filters" style="margin-bottom:12px">
-<button type="button" class="chip ${S.demoMode ? 'on' : ''}" data-a="demo">${S.demoMode ? 'Demo on' : 'Show demo giveaways'}</button>
+  return `<div class="home-shell">
+<section class="home-hero-wrap">
+<header class="hdr hdr-on-hero">${logoHero}<div class="hdr-r hdr-r--hero">${locationPicker()}${themeBtn}</div></header>
+${homeHero()}
+</section>
+<div class="home-toolbar" id="events-feed">
+<div class="toolbar-row">
+<div class="search"><input id="q" placeholder="${S.demoMode ? 'Search item, club, or place' : 'Search events on Grounds…'}" value="${S.q}"></div>
+<button type="button" class="chip demo-chip ${S.demoMode ? 'on' : ''}" data-a="demo">${S.demoMode ? 'Demo on' : 'Demo giveaways'}</button>
 </div>
-<div class="search"><input id="q" placeholder="${S.demoMode ? 'Search item, club, or place' : 'Search events, org, or place'}" value="${S.q}"></div>
 <div class="filters ev-cats">${EV_CATS.map((c) => `<button type="button" class="chip ${S.evCat == c ? 'on' : ''}" data-a="evcat" data-v="${c}">${c}</button>`).join('')}</div>
 <div class="filters walk-filters"><span class="sm mut">Walk</span><button type="button" class="chip ${S.wm == 0 ? 'on' : ''}" data-a="wm" data-v="0">All</button>${[5, 10, 15, 20, 30]
     .map((m) => `<button type="button" class="chip ${S.wm == m ? 'on' : ''}" data-a="wm" data-v="${m}">${m} min</button>`)
     .join('')}</div>
-<div id="list">${homeEventsSections()}</div>
+</div>
+<div id="list" class="events-feed">${homeEventsSections()}</div>
 ${resourcesBlock()}
 ${demoBlock}
-${sourcesStrip()}${ads()}`;
+${sourcesStrip()}${ads()}
+</div>`;
 }
 
 function mapEventCats() {
@@ -868,8 +973,27 @@ function disc() {
 
 function host() {
   const seg = `<div class="seg" style="margin:16px 0"><button type="button" class="${S.mode == 'student' ? 'on' : ''}" data-a="mode" data-v="student">Student</button><button type="button" class="${S.mode == 'leader' ? 'on' : ''}" data-a="mode" data-v="leader">Club leader</button></div>`;
-  if (S.mode == 'student')
-    return `<header class="hdr">${logo}<div class="hdr-r">${themeBtn}</div></header><h1>Host</h1><p class="mut">Club leaders can post giveaways and update stock in real time.</p>${seg}`;
+  if (S.mode == 'student') {
+    const placeOpts = Object.keys(PLACES)
+      .map((id) => `<option value="${id}">${PLACES[id].name}</option>`)
+      .join('');
+    const mine = loadSubmittedEvents();
+    return `<header class="hdr">${logo}<div class="hdr-r">${themeBtn}</div></header><h1>Host</h1><p class="mut">Share something you spotted — saved on <strong>this device only</strong>, not verified by FreeB.</p>${seg}
+<h2>Submit an event tip</h2>
+<label>Event name</label><input id="fe-title" placeholder="Club meeting + free pizza">
+<label>Organization</label><input id="fe-org" placeholder="Student org or host">
+<label>Start</label><input id="fe-start" type="datetime-local">
+<label>Location</label><select id="fe-place">${placeOpts}</select>
+<label>Category</label><select id="fe-cat"><option>Food</option><option>Social</option><option>Clubs</option><option>Arts</option><option>Volunteering</option><option>Career</option></select>
+<label>Source link (Instagram, flyer, GroupMe post…)</label><input id="fe-src" type="url" placeholder="https://…" required>
+<label>Notes</label><input id="fe-desc" placeholder="Free food? RSVP?">
+<label><input id="fe-food" type="checkbox"> Free food or swag confirmed</label>
+<label><input id="fe-free" type="checkbox" checked> Free admission</label>
+<button type="button" class="btn" style="margin-top:16px" data-a="evpost">Save tip on this device</button>
+<h2 style="margin-top:24px">Your tips (${mine.length})</h2>
+${mine.length ? mine.map((e) => `<p class="sm"><b>${e.title}</b> · ${e.org} · <span class="mut">${evTimeLabel(e)}</span></p>`).join('') : '<p class="mut">None yet.</p>'}
+<p class="sm mut" style="margin-top:16px">Club leaders: switch to <b>Club leader</b> for demo giveaway posts.</p>`;
+  }
   const mine = G.filter((g) => g.club == S.my);
   const locOpts = Object.keys(DEMO_LOC)
     .map((k) => `<option value="${k}">${demoPlaceName(k)}</option>`)
@@ -1025,14 +1149,15 @@ function sheet() {
     const p = placeOf(e);
     const w = evWalk(e);
     const badges = [
-      e.freeAdmission === true ? '<span class="badge">Free admission</span>' : '',
+      e.submitted ? '<span class="badge">Community tip (local only)</span>' : '',
       e.freeItems === true ? '<span class="badge">Free food / swag</span>' : '',
-      e.freeAdmission === false ? '' : ''
+      e.freeAdmission === true && !e.paidAdmission ? '<span class="badge">Free admission</span>' : '',
+      e.paidAdmission ? `<span class="badge">${e.costNote || 'Paid admission'}</span>` : ''
     ]
       .filter(Boolean)
       .join(' ');
     o.innerHTML = `<div class="sheet" data-a="close"><div class="panel" data-a="stay">
-<p class="eyebrow">${e.category}</p>
+<p class="eyebrow">${e.category}${e.verifiedOn ? ` · verified ${e.verifiedOn}` : ''}</p>
 <div class="row"><h1 style="font-size:22px;margin:0">${e.title}</h1><button type="button" class="heart ${S.evSaved.has(e.id) ? 'on' : ''}" data-a="evsave" data-v="${e.id}">${heart(S.evSaved.has(e.id))}</button></div>
 <p class="mut">${e.org}</p>
 ${badges ? `<div class="ev-badges" style="margin:12px 0;display:flex;gap:6px;flex-wrap:wrap">${badges}</div>` : ''}
@@ -1088,7 +1213,11 @@ document.addEventListener('click', (e) => {
   } else if (k == 'gps') startGpsWatch();
   else if (k == 'gpsrecenter') gpsRecenter();
   else if (k == 'gpsretry') gpsRetry();
-  else if (k == 'evcat') S.evCat = v;
+  else if (k == 'scroll-events') {
+    const el = document.getElementById('events-feed') || document.getElementById('list');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  } else if (k == 'evcat') S.evCat = v;
   else if (k == 'cat') S.cat = v;
   else if (k == 'sv') S.savedOnly = !S.savedOnly;
   else if (k == 'save') tog(S.saved, +v);
@@ -1123,6 +1252,34 @@ document.addEventListener('click', (e) => {
   } else if (k == 'fin') {
     gv(v).fin = 1;
     toast('Removed from Home');
+  } else if (k == 'evpost') {
+    const title = $('#fe-title')?.value?.trim();
+    const org = $('#fe-org')?.value?.trim() || 'Unknown host';
+    const start = $('#fe-start')?.value;
+    const src = $('#fe-src')?.value?.trim();
+    if (!title || !start || !src) return toast('Title, start time, and source link required');
+    const ev = {
+      id: 'tip-' + Date.now(),
+      title,
+      org,
+      category: $('#fe-cat')?.value || 'Social',
+      placeId: $('#fe-place')?.value || 'newcomb',
+      start: new Date(start).toISOString(),
+      end: null,
+      description: $('#fe-desc')?.value?.trim() || 'Submitted by a student — verify at the source link.',
+      freeAdmission: $('#fe-free')?.checked !== false,
+      freeItems: $('#fe-food')?.checked === true,
+      paidAdmission: false,
+      submitted: true,
+      tags: ['clubs'],
+      sourceUrl: src,
+      sourceName: 'Student tip',
+      verifiedOn: null
+    };
+    const list = loadSubmittedEvents();
+    list.unshift(ev);
+    saveSubmittedEvents(list);
+    toast('Saved on this device');
   } else if (k == 'post') {
     const it = $('#f-i').value.trim();
     if (!it) return toast('Name the item first');

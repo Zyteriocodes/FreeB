@@ -1,58 +1,427 @@
 {
   "lastUpdated": "2026-11-30",
-  "notes": "Verified from Student Affairs, Hoos Involved, UPC, McIntire/Music, and Alumni public listings. Update manually when calendars change.",
+  "notes": "Verified Dec 2026–spring listings from public organizers. Refresh with: node scripts/expand-events.mjs. Hoos Involved / Instagram not auto-scraped.",
   "sources": [
-    { "name": "Hoos Involved", "url": "https://hoosinvolved.virginia.edu/" },
-    { "name": "Student Affairs Events", "url": "https://studentaffairs.virginia.edu/events" },
-    { "name": "Arts at UVA", "url": "https://arts.virginia.edu/calendar" },
-    { "name": "McIntire Music Events", "url": "https://music.virginia.edu/events-list" },
-    { "name": "University Programs Council", "url": "https://upc.virginia.edu/events" },
-    { "name": "UVA Library", "url": "https://library.virginia.edu/" },
-    { "name": "UVA Rec", "url": "https://rec.virginia.edu/" },
-    { "name": "Student Engagement", "url": "https://studentaffairs.virginia.edu/subsite/student-engagement" },
-    { "name": "UVA Alumni Students", "url": "https://uvaalumni.org/students/events/" },
-    { "name": "UVA Housing", "url": "https://housing.virginia.edu/incoming-undergraduates" }
+    {
+      "name": "Hoos Involved",
+      "url": "https://hoosinvolved.virginia.edu/"
+    },
+    {
+      "name": "Student Affairs Events",
+      "url": "https://studentaffairs.virginia.edu/events"
+    },
+    {
+      "name": "Arts at UVA",
+      "url": "https://arts.virginia.edu/calendar"
+    },
+    {
+      "name": "McIntire Music Events",
+      "url": "https://music.virginia.edu/events-list"
+    },
+    {
+      "name": "University Programs Council",
+      "url": "https://upc.virginia.edu/events"
+    },
+    {
+      "name": "UVA Library",
+      "url": "https://library.virginia.edu/"
+    },
+    {
+      "name": "UVA Rec",
+      "url": "https://rec.virginia.edu/"
+    },
+    {
+      "name": "Student Engagement",
+      "url": "https://studentaffairs.virginia.edu/subsite/student-engagement"
+    },
+    {
+      "name": "UVA Alumni Students",
+      "url": "https://uvaalumni.org/students/events/"
+    },
+    {
+      "name": "UVA Housing",
+      "url": "https://housing.virginia.edu/incoming-undergraduates"
+    }
   ],
   "residences": [
-    { "id": "gps", "name": "Use my current location", "group": "GPS", "keywords": "gps location me current" },
-    { "id": "mccormick_area", "name": "McCormick Road (Old Dorms area)", "group": "Old Dorms", "placeId": "mccormick_area", "keywords": "old dorms mccormick" },
-    { "id": "bonnycastle", "name": "Bonnycastle House", "group": "Old Dorms", "placeId": "bonnycastle", "keywords": "bonnycastle old" },
-    { "id": "metcalf", "name": "Metcalf House", "group": "Old Dorms", "placeId": "metcalf", "keywords": "metcalf" },
-    { "id": "garrett", "name": "Garrett Hall", "group": "Old Dorms", "placeId": "garrett", "keywords": "garrett" },
-    { "id": "monroe", "name": "Monroe Hall", "group": "Old Dorms", "placeId": "monroe", "keywords": "monroe" },
-    { "id": "gooch_dillard", "name": "Gooch / Dillard", "group": "New Dorms", "placeId": "gooch_dillard", "keywords": "gooch dillard new dorms" },
-    { "id": "lile", "name": "Lile–Maupin House", "group": "New Dorms", "placeId": "lile", "keywords": "lile maupin" },
-    { "id": "ald_suite", "name": "Alderman Road suite-style", "group": "New Dorms", "placeId": "ald_suite", "keywords": "alderman suite" },
-    { "id": "brown_college", "name": "Brown College", "group": "Residential colleges", "placeId": "brown_college", "keywords": "brown" },
-    { "id": "hereford", "name": "Hereford College", "group": "Residential colleges", "placeId": "hereford", "keywords": "hereford" },
-    { "id": "irc", "name": "International Residential College", "group": "Residential colleges", "placeId": "hereford", "keywords": "irc international" }
+    {
+      "id": "gps",
+      "name": "Use my current location",
+      "group": "GPS",
+      "keywords": "gps location me current"
+    },
+    {
+      "id": "mccormick_area",
+      "name": "McCormick Road (Old Dorms area)",
+      "group": "Old Dorms",
+      "placeId": "mccormick_area",
+      "keywords": "old dorms mccormick"
+    },
+    {
+      "id": "bonnycastle",
+      "name": "Bonnycastle House",
+      "group": "Old Dorms",
+      "placeId": "bonnycastle",
+      "keywords": "bonnycastle old"
+    },
+    {
+      "id": "metcalf",
+      "name": "Metcalf House",
+      "group": "Old Dorms",
+      "placeId": "metcalf",
+      "keywords": "metcalf"
+    },
+    {
+      "id": "garrett",
+      "name": "Garrett Hall",
+      "group": "Old Dorms",
+      "placeId": "garrett",
+      "keywords": "garrett"
+    },
+    {
+      "id": "monroe",
+      "name": "Monroe Hall",
+      "group": "Old Dorms",
+      "placeId": "monroe",
+      "keywords": "monroe"
+    },
+    {
+      "id": "gooch_dillard",
+      "name": "Gooch / Dillard",
+      "group": "New Dorms",
+      "placeId": "gooch_dillard",
+      "keywords": "gooch dillard new dorms"
+    },
+    {
+      "id": "lile",
+      "name": "Lile–Maupin House",
+      "group": "New Dorms",
+      "placeId": "lile",
+      "keywords": "lile maupin"
+    },
+    {
+      "id": "ald_suite",
+      "name": "Alderman Road suite-style",
+      "group": "New Dorms",
+      "placeId": "ald_suite",
+      "keywords": "alderman suite"
+    },
+    {
+      "id": "brown_college",
+      "name": "Brown College",
+      "group": "Residential colleges",
+      "placeId": "brown_college",
+      "keywords": "brown"
+    },
+    {
+      "id": "hereford",
+      "name": "Hereford College",
+      "group": "Residential colleges",
+      "placeId": "hereford",
+      "keywords": "hereford"
+    },
+    {
+      "id": "irc",
+      "name": "International Residential College",
+      "group": "Residential colleges",
+      "placeId": "hereford",
+      "keywords": "irc international"
+    }
   ],
   "places": {
-    "newcomb": { "name": "Newcomb Hall", "address": "Newcomb Hall, University of Virginia, Charlottesville, VA", "lat": 38.0358033, "lng": -78.506647, "geoSource": "OpenStreetMap Nominatim" },
-    "lawn": { "name": "The Lawn", "address": "The Lawn, University of Virginia, Charlottesville, VA", "lat": 38.0342589, "lng": -78.5041324, "geoSource": "OpenStreetMap Nominatim" },
-    "amph": { "name": "McIntire Amphitheatre", "address": "McIntire Amphitheatre, Charlottesville, VA", "lat": 38.0334821, "lng": -78.5059246, "geoSource": "OpenStreetMap Nominatim" },
-    "jpj": { "name": "John Paul Jones Arena", "address": "John Paul Jones Arena, Charlottesville, VA", "lat": 38.0459828, "lng": -78.5066437, "geoSource": "OpenStreetMap Nominatim" },
-    "rice": { "name": "Rice Hall", "address": "Rice Hall, 85 Engineer's Way, Charlottesville, VA", "lat": 38.0316177, "lng": -78.5108132, "geoSource": "OpenStreetMap Nominatim" },
-    "clark": { "name": "Clark Hall", "address": "Clark Hall, McCormick Rd, Charlottesville, VA", "lat": 38.0330339, "lng": -78.5079557, "geoSource": "OpenStreetMap Nominatim" },
-    "1515": { "name": "1515 University Avenue", "address": "1515 University Avenue, Charlottesville, VA", "lat": 38.0351411, "lng": -78.5004818, "geoSource": "OpenStreetMap Nominatim" },
-    "old_cabell": { "name": "Old Cabell Hall", "address": "Old Cabell Hall, University of Virginia, Charlottesville, VA", "lat": 38.0328969, "lng": -78.5048173, "geoSource": "OpenStreetMap Nominatim" },
-    "student_health": { "name": "Student Health & Wellness (Elson Student Health)", "address": "400 Brandon Avenue, Charlottesville, VA", "lat": 38.0315533, "lng": -78.5033677, "geoSource": "OpenStreetMap Nominatim" },
-    "uva_health": { "name": "UVA Health University Hospital", "address": "UVA Health, Charlottesville, VA", "lat": 38.0311797, "lng": -78.4986985, "geoSource": "OpenStreetMap Nominatim" },
-    "bryant": { "name": "Bryant Hall (McIntire)", "address": "Bryant Hall, 1815 Stadium Road, Charlottesville, VA", "lat": 38.0330792, "lng": -78.5040895, "geoSource": "OpenStreetMap Nominatim (Rouss/McIntire complex)" },
-    "brown_college": { "name": "Brown College at Monroe Hill", "address": "Brown College, University of Virginia, Charlottesville, VA", "lat": 38.0347819, "lng": -78.5073878, "geoSource": "OpenStreetMap Nominatim" },
-    "hereford": { "name": "Hereford Residential College", "address": "Hereford College, University of Virginia, Charlottesville, VA", "lat": 38.0301645, "lng": -78.5199753, "geoSource": "OpenStreetMap Nominatim" },
-    "mccormick_area": { "name": "McCormick Road residence area", "address": "McCormick Road, University of Virginia, Charlottesville, VA", "lat": 38.0323999, "lng": -78.522897, "geoSource": "OpenStreetMap Nominatim" },
-    "gooch_dillard": { "name": "Gooch / Dillard", "address": "Gooch Dillard Residence Area, Charlottesville, VA", "lat": 38.029033, "lng": -78.516388, "geoSource": "OpenStreetMap Nominatim" },
-    "ald_suite": { "name": "Alderman Road suite-style area", "address": "Alderman Road, University of Virginia, Charlottesville, VA", "lat": 38.030601, "lng": -78.5156419, "geoSource": "OpenStreetMap Nominatim" },
-    "bonnycastle": { "name": "Bonnycastle House", "address": "Bonnycastle House, University of Virginia, Charlottesville, VA", "lat": 38.0357465, "lng": -78.5108033, "geoSource": "OpenStreetMap Nominatim" },
-    "metcalf": { "name": "Metcalf House", "address": "Metcalf House, University of Virginia, Charlottesville, VA", "lat": 38.0356849, "lng": -78.511771, "geoSource": "OpenStreetMap Nominatim" },
-    "lile": { "name": "Lile–Maupin House", "address": "Lile–Maupin House, University of Virginia, Charlottesville, VA", "lat": 38.0346298, "lng": -78.516, "geoSource": "OpenStreetMap Nominatim" },
-    "garrett": { "name": "Garrett Hall", "address": "Garrett Hall, University of Virginia, Charlottesville, VA", "lat": 38.0341068, "lng": -78.5054991, "geoSource": "OpenStreetMap Nominatim" },
-    "monroe": { "name": "Monroe Hall", "address": "Monroe Hall, University of Virginia, Charlottesville, VA", "lat": 38.0348323, "lng": -78.5063816, "geoSource": "OpenStreetMap Nominatim" },
-    "old_dorms": { "name": "Old Dorms (Dabney area)", "address": "Dabney House, Alderman Rd, Charlottesville, VA", "lat": 38.0353862, "lng": -78.5108779, "geoSource": "OpenStreetMap Nominatim" },
-    "new_dorms": { "name": "New Dorms (Gooch–Dillard)", "address": "Gooch Dillard Residence Area, Charlottesville, VA", "lat": 38.029033, "lng": -78.516388, "geoSource": "OpenStreetMap Nominatim" }
+    "1515": {
+      "name": "1515 University Avenue",
+      "address": "1515 University Avenue, Charlottesville, VA",
+      "lat": 38.0351411,
+      "lng": -78.5004818,
+      "geoSource": "OpenStreetMap Nominatim"
+    },
+    "newcomb": {
+      "name": "Newcomb Hall",
+      "address": "Newcomb Hall, University of Virginia, Charlottesville, VA",
+      "lat": 38.0358033,
+      "lng": -78.506647,
+      "geoSource": "OpenStreetMap Nominatim"
+    },
+    "lawn": {
+      "name": "The Lawn",
+      "address": "The Lawn, University of Virginia, Charlottesville, VA",
+      "lat": 38.0342589,
+      "lng": -78.5041324,
+      "geoSource": "OpenStreetMap Nominatim"
+    },
+    "amph": {
+      "name": "McIntire Amphitheatre",
+      "address": "McIntire Amphitheatre, Charlottesville, VA",
+      "lat": 38.0334821,
+      "lng": -78.5059246,
+      "geoSource": "OpenStreetMap Nominatim"
+    },
+    "jpj": {
+      "name": "John Paul Jones Arena",
+      "address": "John Paul Jones Arena, Charlottesville, VA",
+      "lat": 38.0459828,
+      "lng": -78.5066437,
+      "geoSource": "OpenStreetMap Nominatim"
+    },
+    "rice": {
+      "name": "Rice Hall",
+      "address": "Rice Hall, 85 Engineer's Way, Charlottesville, VA",
+      "lat": 38.0316177,
+      "lng": -78.5108132,
+      "geoSource": "OpenStreetMap Nominatim"
+    },
+    "clark": {
+      "name": "Clark Hall",
+      "address": "Clark Hall, McCormick Rd, Charlottesville, VA",
+      "lat": 38.0330339,
+      "lng": -78.5079557,
+      "geoSource": "OpenStreetMap Nominatim"
+    },
+    "old_cabell": {
+      "name": "Old Cabell Hall",
+      "address": "Old Cabell Hall, University of Virginia, Charlottesville, VA",
+      "lat": 38.0328969,
+      "lng": -78.5048173,
+      "geoSource": "OpenStreetMap Nominatim"
+    },
+    "student_health": {
+      "name": "Student Health & Wellness (Elson Student Health)",
+      "address": "400 Brandon Avenue, Charlottesville, VA",
+      "lat": 38.0315533,
+      "lng": -78.5033677,
+      "geoSource": "OpenStreetMap Nominatim"
+    },
+    "uva_health": {
+      "name": "UVA Health University Hospital",
+      "address": "UVA Health, Charlottesville, VA",
+      "lat": 38.0311797,
+      "lng": -78.4986985,
+      "geoSource": "OpenStreetMap Nominatim"
+    },
+    "bryant": {
+      "name": "Bryant Hall (McIntire)",
+      "address": "Bryant Hall, 1815 Stadium Road, Charlottesville, VA",
+      "lat": 38.0330792,
+      "lng": -78.5040895,
+      "geoSource": "OpenStreetMap Nominatim (Rouss/McIntire complex)"
+    },
+    "brown_college": {
+      "name": "Brown College at Monroe Hill",
+      "address": "Brown College, University of Virginia, Charlottesville, VA",
+      "lat": 38.0347819,
+      "lng": -78.5073878,
+      "geoSource": "OpenStreetMap Nominatim"
+    },
+    "hereford": {
+      "name": "Hereford Residential College",
+      "address": "Hereford College, University of Virginia, Charlottesville, VA",
+      "lat": 38.0301645,
+      "lng": -78.5199753,
+      "geoSource": "OpenStreetMap Nominatim"
+    },
+    "mccormick_area": {
+      "name": "McCormick Road residence area",
+      "address": "McCormick Road, University of Virginia, Charlottesville, VA",
+      "lat": 38.0323999,
+      "lng": -78.522897,
+      "geoSource": "OpenStreetMap Nominatim"
+    },
+    "gooch_dillard": {
+      "name": "Gooch / Dillard",
+      "address": "Gooch Dillard Residence Area, Charlottesville, VA",
+      "lat": 38.029033,
+      "lng": -78.516388,
+      "geoSource": "OpenStreetMap Nominatim"
+    },
+    "ald_suite": {
+      "name": "Alderman Road suite-style area",
+      "address": "Alderman Road, University of Virginia, Charlottesville, VA",
+      "lat": 38.030601,
+      "lng": -78.5156419,
+      "geoSource": "OpenStreetMap Nominatim"
+    },
+    "bonnycastle": {
+      "name": "Bonnycastle House",
+      "address": "Bonnycastle House, University of Virginia, Charlottesville, VA",
+      "lat": 38.0357465,
+      "lng": -78.5108033,
+      "geoSource": "OpenStreetMap Nominatim"
+    },
+    "metcalf": {
+      "name": "Metcalf House",
+      "address": "Metcalf House, University of Virginia, Charlottesville, VA",
+      "lat": 38.0356849,
+      "lng": -78.511771,
+      "geoSource": "OpenStreetMap Nominatim"
+    },
+    "lile": {
+      "name": "Lile–Maupin House",
+      "address": "Lile–Maupin House, University of Virginia, Charlottesville, VA",
+      "lat": 38.0346298,
+      "lng": -78.516,
+      "geoSource": "OpenStreetMap Nominatim"
+    },
+    "garrett": {
+      "name": "Garrett Hall",
+      "address": "Garrett Hall, University of Virginia, Charlottesville, VA",
+      "lat": 38.0341068,
+      "lng": -78.5054991,
+      "geoSource": "OpenStreetMap Nominatim"
+    },
+    "monroe": {
+      "name": "Monroe Hall",
+      "address": "Monroe Hall, University of Virginia, Charlottesville, VA",
+      "lat": 38.0348323,
+      "lng": -78.5063816,
+      "geoSource": "OpenStreetMap Nominatim"
+    },
+    "old_dorms": {
+      "name": "Old Dorms (Dabney area)",
+      "address": "Dabney House, Alderman Rd, Charlottesville, VA",
+      "lat": 38.0353862,
+      "lng": -78.5108779,
+      "geoSource": "OpenStreetMap Nominatim"
+    },
+    "new_dorms": {
+      "name": "New Dorms (Gooch–Dillard)",
+      "address": "Gooch Dillard Residence Area, Charlottesville, VA",
+      "lat": 38.029033,
+      "lng": -78.516388,
+      "geoSource": "OpenStreetMap Nominatim"
+    },
+    "rotunda": {
+      "name": "The Rotunda & Lawn",
+      "address": "The Lawn, University of Virginia, Charlottesville, VA",
+      "lat": 38.0355,
+      "lng": -78.5034,
+      "geoSource": "OSM"
+    },
+    "downtown_mall": {
+      "name": "Charlottesville Downtown Mall",
+      "address": "Downtown Mall, Charlottesville, VA 22902",
+      "lat": 38.02986,
+      "lng": -78.47937,
+      "geoSource": "OSM"
+    },
+    "city_hall_plaza": {
+      "name": "City Hall Plaza (tree lighting)",
+      "address": "605 E Main St, Charlottesville, VA 22902",
+      "lat": 38.0293,
+      "lng": -78.4767,
+      "geoSource": "OSM"
+    },
+    "city_market": {
+      "name": "Charlottesville City Market",
+      "address": "100 W Water St, Charlottesville, VA 22902",
+      "lat": 38.029,
+      "lng": -78.4785,
+      "geoSource": "OSM"
+    },
+    "ubc": {
+      "name": "University Baptist Church",
+      "address": "1223 W Main St, Charlottesville, VA 22903",
+      "lat": 38.03437,
+      "lng": -78.4869,
+      "geoSource": "OSM"
+    },
+    "carrs_hill": {
+      "name": "Carr's Hill",
+      "address": "Carr's Hill, University of Virginia, Charlottesville, VA",
+      "lat": 38.0369,
+      "lng": -78.5042,
+      "geoSource": "OSM"
+    },
+    "newcomb_theater": {
+      "name": "Newcomb Hall Theater",
+      "address": "Newcomb Hall Theater, University of Virginia, Charlottesville, VA",
+      "lat": 38.0358,
+      "lng": -78.50665,
+      "geoSource": "OSM"
+    },
+    "fralin": {
+      "name": "The Fralin Museum of Art",
+      "address": "155 Rugby Rd, Charlottesville, VA 22904",
+      "lat": 38.03811,
+      "lng": -78.50478,
+      "geoSource": "OSM"
+    },
+    "helms": {
+      "name": "Helms Theatre",
+      "address": "Helms Theatre, University of Virginia, Charlottesville, VA",
+      "lat": 38.0329,
+      "lng": -78.5037,
+      "geoSource": "OSM"
+    },
+    "paramount": {
+      "name": "The Paramount Theater",
+      "address": "215 E Main St, Charlottesville, VA 22902",
+      "lat": 38.0302,
+      "lng": -78.479,
+      "geoSource": "OSM"
+    },
+    "rotunda_dome": {
+      "name": "Rotunda Dome Room",
+      "address": "Rotunda Dome Room, University of Virginia, Charlottesville, VA",
+      "lat": 38.0355,
+      "lng": -78.5034,
+      "geoSource": "OSM"
+    },
+    "slaughter": {
+      "name": "Slaughter Recreation Center",
+      "address": "Slaughter Recreation Center, Charlottesville, VA",
+      "lat": 38.0305,
+      "lng": -78.517,
+      "geoSource": "OSM"
+    },
+    "ting": {
+      "name": "Ting Pavilion",
+      "address": "700 E Main St, Charlottesville, VA 22902",
+      "lat": 38.0296,
+      "lng": -78.4775,
+      "geoSource": "OSM"
+    },
+    "wtju": {
+      "name": "The Stage at WTJU",
+      "address": "2244 Ivy Rd, Charlottesville, VA 22903",
+      "lat": 38.044,
+      "lng": -78.508,
+      "geoSource": "OSM"
+    },
+    "city_clay": {
+      "name": "City Clay",
+      "address": "313 Second St SE, Charlottesville, VA 22902",
+      "lat": 38.0298,
+      "lng": -78.4812,
+      "geoSource": "OSM"
+    }
   },
   "events": [
+    {
+      "submitted": false,
+      "paidAdmission": false,
+      "freeAdmission": true,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": false,
+      "tags": [
+        "winter",
+        "holiday"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "fralin-exhibit-dec",
+      "title": "Collection and Translation: Thomas Jefferson in Southern France",
+      "org": "The Fralin Museum of Art",
+      "category": "Arts",
+      "placeId": "fralin",
+      "start": "2026-12-01T10:00:00-05:00",
+      "end": "2026-12-31T17:00:00-05:00",
+      "description": "Exhibition at The Fralin (check museum hours).",
+      "sourceUrl": "https://www.visitcharlottesville.org/events/",
+      "sourceName": "visitcharlottesville.org"
+    },
     {
       "id": "tasty-tuesday-1515-dec26",
       "title": "Tasty Tuesday at 1515",
@@ -64,10 +433,17 @@
       "description": "Weekly free food pop-up at the 1515 building on University Avenue.",
       "freeAdmission": true,
       "freeItems": true,
-      "featured": true,
+      "featured": false,
       "image": null,
       "sourceUrl": "https://studentaffairs.virginia.edu/events",
-      "sourceName": "studentaffairs.virginia.edu"
+      "sourceName": "studentaffairs.virginia.edu",
+      "verifiedOn": "2026-11-30",
+      "tags": [
+        "giveaway",
+        "free-food",
+        "winter",
+        "holiday"
+      ]
     },
     {
       "id": "wrapped-tradition-dec26",
@@ -80,10 +456,43 @@
       "description": "Community meal and conversation at the Latinx Student Center in Newcomb Hall.",
       "freeAdmission": true,
       "freeItems": true,
-      "featured": true,
+      "featured": false,
       "image": null,
       "sourceUrl": "https://hoosinvolved.virginia.edu/",
-      "sourceName": "hoosinvolved.virginia.edu"
+      "sourceName": "hoosinvolved.virginia.edu",
+      "verifiedOn": "2026-11-30",
+      "tags": [
+        "giveaway",
+        "free-food",
+        "winter",
+        "holiday"
+      ]
+    },
+    {
+      "submitted": false,
+      "paidAdmission": false,
+      "freeAdmission": true,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": false,
+      "tags": [
+        "winter",
+        "music",
+        "holiday"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "arts-on-the-hill-dec1",
+      "title": "Arts on the Hill: Music of Hope and Healing",
+      "org": "UVA Arts / UVA Health",
+      "category": "Arts",
+      "placeId": "carrs_hill",
+      "start": "2026-12-01T17:00:00-05:00",
+      "end": "2026-12-01T18:30:00-05:00",
+      "description": "Celebrating the healing power of music at UVA Health.",
+      "sourceUrl": "https://arts.virginia.edu/calendar",
+      "sourceName": "arts.virginia.edu"
     },
     {
       "id": "cards-cause-dec26",
@@ -99,7 +508,39 @@
       "featured": false,
       "image": null,
       "sourceUrl": "https://studentaffairs.virginia.edu/events",
-      "sourceName": "studentaffairs.virginia.edu"
+      "sourceName": "studentaffairs.virginia.edu",
+      "verifiedOn": "2026-11-30",
+      "tags": [
+        "winter",
+        "holiday"
+      ]
+    },
+    {
+      "submitted": false,
+      "paidAdmission": false,
+      "freeAdmission": true,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": false,
+      "tags": [
+        "music",
+        "clubs",
+        "winter",
+        "holiday"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "group-voice-recital-dec1",
+      "title": "Group Voice Class Recital",
+      "org": "UVA Department of Music",
+      "category": "Arts",
+      "placeId": "newcomb_theater",
+      "start": "2026-12-01T19:00:00-05:00",
+      "end": "2026-12-01T21:00:00-05:00",
+      "description": "Popular Music Group Voice Class recital.",
+      "sourceUrl": "https://music.virginia.edu/events-list",
+      "sourceName": "music.virginia.edu"
     },
     {
       "id": "gift-giving-dec26",
@@ -115,7 +556,38 @@
       "featured": false,
       "image": null,
       "sourceUrl": "https://studentaffairs.virginia.edu/events",
-      "sourceName": "studentaffairs.virginia.edu"
+      "sourceName": "studentaffairs.virginia.edu",
+      "verifiedOn": "2026-11-30",
+      "tags": [
+        "winter",
+        "holiday"
+      ]
+    },
+    {
+      "submitted": false,
+      "paidAdmission": false,
+      "freeAdmission": true,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": false,
+      "tags": [
+        "music",
+        "winter",
+        "holiday"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "voice-studio-nakasian-dec2",
+      "title": "Voice Students — Studio of Stephanie Nakasian",
+      "org": "UVA Department of Music",
+      "category": "Arts",
+      "placeId": "newcomb_theater",
+      "start": "2026-12-02T19:00:00-05:00",
+      "end": "2026-12-02T20:30:00-05:00",
+      "description": "Student voice recital in Newcomb Theater.",
+      "sourceUrl": "https://music.virginia.edu/events-list",
+      "sourceName": "music.virginia.edu"
     },
     {
       "id": "hoos-first-transfer-dec26",
@@ -131,7 +603,12 @@
       "featured": false,
       "image": null,
       "sourceUrl": "https://hoosinvolved.virginia.edu/",
-      "sourceName": "hoosinvolved.virginia.edu"
+      "sourceName": "hoosinvolved.virginia.edu",
+      "verifiedOn": "2026-11-30",
+      "tags": [
+        "winter",
+        "holiday"
+      ]
     },
     {
       "id": "tea-time-dec3",
@@ -144,10 +621,70 @@
       "description": "Afternoon student performances in Old Cabell Hall. Free admission.",
       "freeAdmission": true,
       "freeItems": false,
-      "featured": true,
+      "featured": false,
       "image": null,
       "sourceUrl": "https://music.virginia.edu/events-list",
-      "sourceName": "music.virginia.edu"
+      "sourceName": "music.virginia.edu",
+      "verifiedOn": "2026-11-30",
+      "tags": [
+        "winter",
+        "holiday"
+      ]
+    },
+    {
+      "submitted": false,
+      "paidAdmission": false,
+      "freeAdmission": true,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": false,
+      "tags": [
+        "clubs",
+        "winter",
+        "holiday"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "housing-virtual-dec3",
+      "title": "Upperclass Housing Virtual Office Hours",
+      "org": "Housing & Residence Life",
+      "category": "Social",
+      "placeId": "newcomb",
+      "start": "2026-12-03T15:00:00-05:00",
+      "end": "2026-12-03T17:00:00-05:00",
+      "description": "Virtual Q&A on upperclass housing selection.",
+      "sourceUrl": "https://studentaffairs.virginia.edu/events",
+      "sourceName": "studentaffairs.virginia.edu"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": false,
+      "freeAdmission": true,
+      "freeItems": false,
+      "featured": true,
+      "featurePriority": 1000,
+      "offGrounds": false,
+      "tags": [
+        "winter",
+        "holiday",
+        "clubs",
+        "music"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "lighting-of-the-lawn-2026",
+      "title": "Lighting of the Lawn",
+      "org": "Lighting of the Lawn student committee",
+      "category": "Festival",
+      "placeId": "rotunda",
+      "start": "2026-12-03T18:00:00-05:00",
+      "end": "2026-12-03T21:30:00-05:00",
+      "description": "Theme “In Harmony”: doors 6 p.m., performances 7 p.m., poem and Good Old Song at 8:40–8:50, Lawn and Rotunda lit at 9 p.m. Food trucks on the South Lawn.",
+      "costNote": "Free admission",
+      "imageLocal": "events/lighting-of-the-lawn.jpg",
+      "sourceUrl": "https://www.lightingofthelawn.com/",
+      "sourceName": "lightingofthelawn.com"
     },
     {
       "id": "tea-time-dec4",
@@ -163,7 +700,12 @@
       "featured": false,
       "image": null,
       "sourceUrl": "https://music.virginia.edu/events-list",
-      "sourceName": "music.virginia.edu"
+      "sourceName": "music.virginia.edu",
+      "verifiedOn": "2026-11-30",
+      "tags": [
+        "winter",
+        "holiday"
+      ]
     },
     {
       "id": "days-of-service-dec4",
@@ -179,7 +721,12 @@
       "featured": false,
       "image": null,
       "sourceUrl": "https://studentaffairs.virginia.edu/events",
-      "sourceName": "studentaffairs.virginia.edu"
+      "sourceName": "studentaffairs.virginia.edu",
+      "verifiedOn": "2026-11-30",
+      "tags": [
+        "winter",
+        "holiday"
+      ]
     },
     {
       "id": "oaaa-hoo-liday-dec4",
@@ -192,10 +739,471 @@
       "description": "End-of-semester community gathering with food. Student Health rooms 100A–101B.",
       "freeAdmission": true,
       "freeItems": true,
-      "featured": true,
+      "featured": false,
       "image": null,
       "sourceUrl": "https://studentaffairs.virginia.edu/events",
-      "sourceName": "studentaffairs.virginia.edu"
+      "sourceName": "studentaffairs.virginia.edu",
+      "verifiedOn": "2026-11-30",
+      "tags": [
+        "giveaway",
+        "free-food",
+        "winter",
+        "holiday"
+      ]
+    },
+    {
+      "submitted": false,
+      "paidAdmission": false,
+      "freeAdmission": true,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": true,
+      "tags": [
+        "winter",
+        "holiday",
+        "off-grounds"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "cityclay-market-dec4",
+      "title": "City Clay Annual Holiday Gift Market",
+      "org": "City Clay",
+      "category": "Social",
+      "placeId": "city_clay",
+      "start": "2026-12-04T16:00:00-05:00",
+      "end": "2026-12-04T19:00:00-05:00",
+      "description": "Handmade gifts and holiday treats.",
+      "sourceUrl": "https://arts.virginia.edu/calendar",
+      "sourceName": "arts.virginia.edu"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": true,
+      "freeAdmission": false,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": false,
+      "tags": [
+        "winter",
+        "holiday",
+        "music",
+        "clubs"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "vwc-candlelight-dec4",
+      "title": "Virginia Women's Chorus Candlelight Concert",
+      "org": "Virginia Women's Chorus",
+      "category": "Arts",
+      "placeId": "ubc",
+      "start": "2026-12-04T17:30:00-05:00",
+      "end": "2026-12-04T19:00:00-05:00",
+      "description": "43rd annual candlelight concerts.",
+      "costNote": "Tickets approx. $15–$20 (student discounts available)",
+      "sourceUrl": "https://www.virginiawomenschorus.org/events",
+      "sourceName": "virginiawomenschorus.org"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": false,
+      "freeAdmission": true,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": false,
+      "tags": [
+        "clubs",
+        "winter",
+        "holiday"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "virginia-players-dec4",
+      "title": "Virginia Players Lab: PLAY-TIME",
+      "org": "Virginia Players",
+      "category": "Arts",
+      "placeId": "helms",
+      "start": "2026-12-04T19:00:00-05:00",
+      "end": "2026-12-04T20:00:00-05:00",
+      "description": "60-minute comedy in the Helms Theatre.",
+      "sourceUrl": "https://arts.virginia.edu/calendar",
+      "sourceName": "arts.virginia.edu"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": false,
+      "freeAdmission": true,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": false,
+      "tags": [
+        "winter",
+        "holiday",
+        "music",
+        "clubs"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "glee-christmas-dec4",
+      "title": "Virginia Glee Club 86th Annual Christmas Concert",
+      "org": "Virginia Glee Club",
+      "category": "Arts",
+      "placeId": "old_cabell",
+      "start": "2026-12-04T20:00:00-05:00",
+      "end": "2026-12-04T21:30:00-05:00",
+      "description": "Holiday concert in Old Cabell Hall.",
+      "sourceUrl": "https://arts.virginia.edu/calendar",
+      "sourceName": "arts.virginia.edu"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": false,
+      "freeAdmission": true,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": true,
+      "tags": [
+        "music",
+        "off-grounds",
+        "winter",
+        "holiday"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "terra-voce-dec4",
+      "title": "Terra Voce at Offbeat Roadhouse",
+      "org": "Terra Voce / WTJU",
+      "category": "Arts",
+      "placeId": "wtju",
+      "start": "2026-12-04T20:00:00-05:00",
+      "end": "2026-12-04T21:00:00-05:00",
+      "sourceUrl": "https://arts.virginia.edu/calendar",
+      "sourceName": "arts.virginia.edu"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": false,
+      "freeAdmission": true,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": true,
+      "tags": [
+        "winter",
+        "holiday",
+        "off-grounds",
+        "sports"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "santa-fun-run-dec5",
+      "title": "Santa Fun Run",
+      "org": "The Arc of the Piedmont",
+      "category": "Sports",
+      "placeId": "city_hall_plaza",
+      "start": "2026-12-05T08:30:00-05:00",
+      "end": "2026-12-05T10:30:00-05:00",
+      "description": "Morning fundraiser run at City Hall during Grand Illumination weekend.",
+      "sourceUrl": "https://cvillejournal.com/christmas-parade-and-tree-lighting/",
+      "sourceName": "cvillejournal.com"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": false,
+      "freeAdmission": true,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 50,
+      "offGrounds": true,
+      "tags": [
+        "winter",
+        "holiday",
+        "off-grounds"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "grand-illumination-2026",
+      "title": "Charlottesville Grand Illumination",
+      "org": "City of Charlottesville Parks & Recreation",
+      "category": "Festival",
+      "placeId": "downtown_mall",
+      "start": "2026-12-05T09:00:00-05:00",
+      "end": "2026-12-05T18:00:00-05:00",
+      "description": "Full-day Downtown Mall celebration; tree lighting at City Hall Plaza at 5:30 p.m. Free parking in Market & Water Street garages.",
+      "costNote": "Free",
+      "sourceUrl": "https://www.charlottesville.gov/Calendar.aspx?EID=3720",
+      "sourceName": "charlottesville.gov"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": false,
+      "freeAdmission": true,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": true,
+      "tags": [
+        "winter",
+        "holiday",
+        "off-grounds"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "holiday-market-city-market-dec5",
+      "title": "Holiday Market at City Market",
+      "org": "Charlottesville City Market",
+      "category": "Social",
+      "placeId": "city_market",
+      "start": "2026-12-05T09:00:00-05:00",
+      "end": "2026-12-05T13:00:00-05:00",
+      "description": "Morning holiday market on the Downtown Mall (Grand Illumination weekend).",
+      "sourceUrl": "https://cvillejournal.com/christmas-parade-and-tree-lighting/",
+      "sourceName": "cvillejournal.com"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": true,
+      "freeAdmission": false,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": true,
+      "tags": [
+        "winter",
+        "off-grounds",
+        "holiday"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "crozet-brews-dec5",
+      "title": "Crozet Winter Brews Festival",
+      "org": "Crozet Artisan Depot",
+      "category": "Social",
+      "placeId": "downtown_mall",
+      "start": "2026-12-05T12:00:00-05:00",
+      "end": "2026-12-05T18:00:00-05:00",
+      "description": "Winter beer festival in Crozet (Visit Charlottesville listing).",
+      "costNote": "Ticketed tasting",
+      "sourceUrl": "https://www.visitcharlottesville.org/events/",
+      "sourceName": "visitcharlottesville.org"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": true,
+      "freeAdmission": false,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": false,
+      "tags": [
+        "winter",
+        "holiday",
+        "music",
+        "clubs"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "vwc-candlelight-dec5",
+      "title": "Virginia Women's Chorus Candlelight Concert (matinee)",
+      "org": "Virginia Women's Chorus",
+      "category": "Arts",
+      "placeId": "ubc",
+      "start": "2026-12-05T15:30:00-05:00",
+      "end": "2026-12-05T17:00:00-05:00",
+      "description": "Second performance of the candlelight series.",
+      "costNote": "Tickets approx. $15–$20",
+      "sourceUrl": "https://www.virginiawomenschorus.org/events",
+      "sourceName": "virginiawomenschorus.org"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": false,
+      "freeAdmission": true,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": true,
+      "tags": [
+        "winter",
+        "holiday",
+        "off-grounds"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "tree-lighting-city-hall-dec5",
+      "title": "Grand Illumination Tree Lighting",
+      "org": "City of Charlottesville",
+      "category": "Festival",
+      "placeId": "city_hall_plaza",
+      "start": "2026-12-05T17:30:00-05:00",
+      "end": "2026-12-05T18:00:00-05:00",
+      "description": "Annual tree lighting at City Hall Plaza.",
+      "sourceUrl": "https://www.charlottesville.gov/m/newsflash/Home/Detail/2756",
+      "sourceName": "charlottesville.gov"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": false,
+      "freeAdmission": true,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": false,
+      "tags": [
+        "winter",
+        "holiday",
+        "music",
+        "clubs"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "glee-ubc-dec5",
+      "title": "Virginia Glee Club Christmas Concert (UBC)",
+      "org": "Virginia Glee Club",
+      "category": "Arts",
+      "placeId": "ubc",
+      "start": "2026-12-05T19:00:00-05:00",
+      "end": "2026-12-05T21:00:00-05:00",
+      "description": "Second night of the Glee Club Christmas concerts at University Baptist Church.",
+      "sourceUrl": "https://arts.virginia.edu/calendar",
+      "sourceName": "arts.virginia.edu"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": false,
+      "freeAdmission": true,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": true,
+      "tags": [
+        "winter",
+        "holiday",
+        "off-grounds"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "paramount-grinch-dec5",
+      "title": "How the Grinch Stole Christmas — free film",
+      "org": "The Paramount Theater",
+      "category": "Arts",
+      "placeId": "paramount",
+      "start": "2026-12-05T19:00:00-05:00",
+      "end": "2026-12-05T21:00:00-05:00",
+      "description": "Free screening during Grand Illumination; registration required.",
+      "sourceUrl": "https://cvillejournal.com/christmas-parade-and-tree-lighting/",
+      "sourceName": "cvillejournal.com"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": true,
+      "freeAdmission": false,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": false,
+      "tags": [
+        "winter",
+        "holiday",
+        "music"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "family-holiday-dec5",
+      "title": "Family Holiday Concerts (Wintersong tradition)",
+      "org": "Charlottesville Symphony & UVA University Singers",
+      "category": "Arts",
+      "placeId": "old_cabell",
+      "start": "2026-12-05T19:30:00-05:00",
+      "end": "2026-12-05T21:00:00-05:00",
+      "description": "Annual family holiday concert; UVA student tickets available via Arts Box Office.",
+      "costNote": "Ticketed; UVA student pricing available",
+      "sourceUrl": "https://music.virginia.edu/family-holiday-concerts-2026",
+      "sourceName": "music.virginia.edu"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": false,
+      "freeAdmission": true,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": false,
+      "tags": [
+        "music",
+        "winter",
+        "holiday"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "cello-recital-dec6",
+      "title": "Cello Recital",
+      "org": "UVA Department of Music",
+      "category": "Arts",
+      "placeId": "rotunda_dome",
+      "start": "2026-12-06T12:00:00-05:00",
+      "end": "2026-12-06T13:00:00-05:00",
+      "description": "Student cello recital in the Rotunda Dome Room.",
+      "sourceUrl": "https://music.virginia.edu/events-list",
+      "sourceName": "music.virginia.edu"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": true,
+      "freeAdmission": false,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": false,
+      "tags": [
+        "winter",
+        "holiday",
+        "music"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "family-holiday-dec6",
+      "title": "Family Holiday Concerts — Sunday matinee",
+      "org": "Charlottesville Symphony & UVA University Singers",
+      "category": "Arts",
+      "placeId": "old_cabell",
+      "start": "2026-12-06T15:30:00-05:00",
+      "end": "2026-12-06T17:00:00-05:00",
+      "description": "Sunday matinee of the family holiday concerts.",
+      "costNote": "Ticketed",
+      "sourceUrl": "https://music.virginia.edu/family-holiday-concerts-2026",
+      "sourceName": "music.virginia.edu"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": true,
+      "freeAdmission": false,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": false,
+      "tags": [
+        "winter",
+        "holiday",
+        "music"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "messiah-sing-in-dec9",
+      "title": "59th Annual Messiah Sing-In",
+      "org": "UVA Department of Music",
+      "category": "Arts",
+      "placeId": "old_cabell",
+      "start": "2026-12-09T20:00:00-05:00",
+      "end": "2026-12-09T21:30:00-05:00",
+      "description": "Community sing-along of Handel’s Messiah.",
+      "costNote": "Benefit concert — tickets via Arts Box Office",
+      "sourceUrl": "https://music.virginia.edu/events-list",
+      "sourceName": "music.virginia.edu"
     },
     {
       "id": "spring-finance-night",
@@ -208,44 +1216,272 @@
       "description": "Evening finance industry networking and info session at Bryant Hall.",
       "freeAdmission": true,
       "freeItems": false,
-      "featured": true,
+      "featured": false,
       "image": null,
       "sourceUrl": "https://hoosinvolved.virginia.edu/",
-      "sourceName": "hoosinvolved.virginia.edu"
+      "sourceName": "hoosinvolved.virginia.edu",
+      "verifiedOn": "2026-11-30",
+      "tags": []
     },
     {
-      "id": "upc-culturefest-tradition",
-      "title": "CultureFest (Family Weekend tradition)",
-      "org": "University Programs Council",
-      "category": "Festival",
-      "placeId": "amph",
-      "start": null,
-      "end": null,
-      "dateNote": "Annual fall event — confirm date on UPC calendar.",
-      "description": "Multicultural org performances, booths, and food at the Amphitheatre.",
+      "submitted": false,
+      "paidAdmission": false,
       "freeAdmission": true,
-      "freeItems": true,
+      "freeItems": false,
       "featured": false,
+      "featurePriority": 0,
+      "offGrounds": false,
+      "tags": [
+        "music"
+      ],
       "image": null,
-      "sourceUrl": "https://upc.virginia.edu/signature-events",
-      "sourceName": "upc.virginia.edu"
+      "verifiedOn": "2026-11-30",
+      "id": "faculty-sender-feb6",
+      "title": "Faculty Artist Series: Daniel Sender, violin",
+      "org": "UVA Department of Music",
+      "category": "Arts",
+      "placeId": "old_cabell",
+      "start": "2027-02-06T19:30:00-05:00",
+      "end": "2027-02-06T21:00:00-05:00",
+      "sourceUrl": "https://music.virginia.edu/events-list",
+      "sourceName": "music.virginia.edu"
     },
     {
-      "id": "upc-rotunda-sing",
-      "title": "Rotunda Sing (Wahoo Welcome)",
-      "org": "University Programs Council",
+      "submitted": false,
+      "paidAdmission": true,
+      "freeAdmission": false,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": false,
+      "tags": [
+        "music"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "symphony-beethoven-feb13",
+      "title": "Charlottesville Symphony Masterworks: Love, Beethoven",
+      "org": "Charlottesville Symphony at UVA",
+      "category": "Arts",
+      "placeId": "old_cabell",
+      "start": "2027-02-13T19:30:00-05:00",
+      "end": "2027-02-13T21:00:00-05:00",
+      "costNote": "Ticketed",
+      "sourceUrl": "https://music.virginia.edu/events-list",
+      "sourceName": "music.virginia.edu"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": true,
+      "freeAdmission": false,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": true,
+      "tags": [
+        "music",
+        "off-grounds"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "symphony-beethoven-feb14",
+      "title": "Charlottesville Symphony Masterworks (Paramount)",
+      "org": "Charlottesville Symphony",
+      "category": "Arts",
+      "placeId": "paramount",
+      "start": "2027-02-14T15:30:00-05:00",
+      "end": "2027-02-14T17:00:00-05:00",
+      "costNote": "Ticketed",
+      "sourceUrl": "https://music.virginia.edu/events-list",
+      "sourceName": "music.virginia.edu"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": false,
+      "freeAdmission": true,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": false,
+      "tags": [
+        "music"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "bartok-feb20",
+      "title": "Faculty Artist Series: Bartok Sonata",
+      "org": "UVA Department of Music",
+      "category": "Arts",
+      "placeId": "old_cabell",
+      "start": "2027-02-20T19:30:00-05:00",
+      "end": "2027-02-20T21:00:00-05:00",
+      "sourceUrl": "https://music.virginia.edu/events-list",
+      "sourceName": "music.virginia.edu"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": false,
+      "freeAdmission": true,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": false,
+      "tags": [
+        "music"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "grad-composers-feb26",
+      "title": "Graduate Composers Concert",
+      "org": "UVA Department of Music",
+      "category": "Arts",
+      "placeId": "old_cabell",
+      "start": "2027-02-26T19:30:00-05:00",
+      "end": "2027-02-26T21:00:00-05:00",
+      "sourceUrl": "https://music.virginia.edu/events-list",
+      "sourceName": "music.virginia.edu"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": false,
+      "freeAdmission": true,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": false,
+      "tags": [
+        "music",
+        "clubs"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "jazz-ensemble-apr2",
+      "title": "UVA Jazz Ensemble Spring Concert",
+      "org": "UVA Department of Music",
+      "category": "Arts",
+      "placeId": "old_cabell",
+      "start": "2027-04-02T19:30:00-04:00",
+      "end": "2027-04-02T21:00:00-04:00",
+      "sourceUrl": "https://music.virginia.edu/events-list",
+      "sourceName": "music.virginia.edu"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": false,
+      "freeAdmission": true,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": false,
+      "tags": [
+        "music"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "concert-band-apr16",
+      "title": "UVA Concert Band Concert",
+      "org": "UVA Department of Music",
+      "category": "Arts",
+      "placeId": "amph",
+      "start": "2027-04-16T18:00:00-04:00",
+      "end": "2027-04-16T19:30:00-04:00",
+      "sourceUrl": "https://music.virginia.edu/events-list",
+      "sourceName": "music.virginia.edu"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": false,
+      "freeAdmission": true,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": false,
+      "tags": [
+        "music"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "wind-ensemble-apr19",
+      "title": "UVA Wind Ensemble Concert",
+      "org": "UVA Department of Music",
+      "category": "Arts",
+      "placeId": "rice",
+      "start": "2027-04-19T19:30:00-04:00",
+      "end": "2027-04-19T21:00:00-04:00",
+      "description": "Hunter Smith Band Building (listed on music.virginia.edu).",
+      "sourceUrl": "https://music.virginia.edu/events-list",
+      "sourceName": "music.virginia.edu"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": false,
+      "freeAdmission": true,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": false,
+      "tags": [
+        "music"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "digitalis-apr20",
+      "title": "Digitalis 2027",
+      "org": "UVA Department of Music",
+      "category": "Arts",
+      "placeId": "old_cabell",
+      "start": "2027-04-20T19:30:00-04:00",
+      "end": "2027-04-20T21:00:00-04:00",
+      "sourceUrl": "https://music.virginia.edu/events-list",
+      "sourceName": "music.virginia.edu"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": false,
+      "freeAdmission": true,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": false,
+      "tags": [
+        "music"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "night-percussion-apr24",
+      "title": "A Night of Percussion",
+      "org": "UVA Department of Music",
+      "category": "Arts",
+      "placeId": "old_cabell",
+      "start": "2027-04-24T20:00:00-04:00",
+      "end": "2027-04-24T21:30:00-04:00",
+      "sourceUrl": "https://music.virginia.edu/events-list",
+      "sourceName": "music.virginia.edu"
+    },
+    {
+      "submitted": false,
+      "paidAdmission": false,
+      "freeAdmission": true,
+      "freeItems": false,
+      "featured": false,
+      "featurePriority": 0,
+      "offGrounds": false,
+      "tags": [
+        "music",
+        "clubs"
+      ],
+      "image": null,
+      "verifiedOn": "2026-11-30",
+      "id": "jazz-lawn-may5",
+      "title": "Jazz on the Lawn",
+      "org": "UVA Department of Music",
       "category": "Arts",
       "placeId": "lawn",
-      "start": null,
-      "end": null,
-      "dateNote": "Late August each year — free food and swag on the Lawn.",
-      "description": "A cappella welcome tradition on the Rotunda steps.",
-      "freeAdmission": true,
-      "freeItems": true,
-      "featured": false,
-      "image": null,
-      "sourceUrl": "https://upc.virginia.edu/signature-events",
-      "sourceName": "upc.virginia.edu"
+      "start": "2027-05-05T12:00:00-04:00",
+      "end": "2027-05-05T13:30:00-04:00",
+      "description": "Spring jazz on the Lawn (Homer Flat).",
+      "sourceUrl": "https://music.virginia.edu/events-list",
+      "sourceName": "music.virginia.edu"
     }
   ],
   "resources": [
