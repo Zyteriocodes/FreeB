@@ -1,183 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FreeB</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#FAF7F0;--card:#FFFFFF;--ink:#1A1917;--mut:#6B6560;--line:#E8E2D6;--honey:#E8A800;--honey-d:#D49200;--soft:#F5F0E4;--ok:#247A52;--low:#B45309;--sh:0 1px 2px rgba(26,25,23,.06),0 4px 16px rgba(26,25,23,.04);--map-bg:#E8F0E4;--map-grass:#C5DEB8;--map-road:#F7F5F2;--map-road-edge:#D1CDC6;box-sizing:border-box}
-[data-theme=dark]{--bg:#141310;--card:#1F1D19;--ink:#F4F0E6;--mut:#A39E92;--line:#333029;--soft:#2A2720;--ok:#5BB88A;--low:#E8954A;--sh:0 1px 2px rgba(0,0,0,.25);--map-bg:#1A2418;--map-grass:#2A3D28;--map-road:#2C2A26;--map-road-edge:#3D3A34}
-*{box-sizing:inherit}html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:400 15px/1.5 "DM Sans",system-ui,sans-serif;display:flex;justify-content:center;-webkit-font-smoothing:antialiased}
-#app{width:100%;max-width:1080px;height:100%;height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden}
-main{flex:1;overflow-y:auto;padding:16px 20px 48px;-webkit-overflow-scrolling:touch}
-.hdr{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
-.hdr-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.logo{display:flex;align-items:center;gap:6px;font-weight:700;font-size:20px;letter-spacing:-.03em}
-.logo-mark{background:var(--honey);color:var(--ink);width:28px;height:28px;border-radius:6px;display:grid;place-items:center;font-weight:700;font-size:15px}
-.logo-bee{width:26px;height:22px;opacity:.9}
-h1{font-size:26px;line-height:1.15;margin:0 0 6px;font-weight:700;letter-spacing:-.025em}
-h2{font-size:17px;margin:28px 0 12px;font-weight:600;letter-spacing:-.02em}
-h3{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em}
-p{margin:0}.mut{color:var(--mut)}.sm{font-size:13px;line-height:1.45}
-.eyebrow{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:4px}
-.seg{display:inline-flex;background:var(--soft);border-radius:8px;padding:2px;border:1px solid var(--line)}
-.seg button{border:0;background:none;color:var(--mut);font:500 13px inherit;font-family:inherit;padding:7px 12px;border-radius:6px;cursor:pointer;touch-action:manipulation}
-.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
-input,select{width:100%;font:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-input:focus,select:focus,button:focus-visible{outline:2px solid var(--honey);outline-offset:1px}
-.search{margin:16px 0 12px}
-.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 11px;border-radius:8px;font:500 13px inherit;font-family:inherit;cursor:pointer;touch-action:manipulation}
-.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;gap:14px;margin-bottom:8px;cursor:pointer;box-shadow:var(--sh);transition:border-color .15s,box-shadow .15s}
-.card:hover{border-color:#D4CFC4;box-shadow:0 2px 8px rgba(26,25,23,.08)}
-.art{flex:none;width:72px;height:72px;border-radius:8px;background:var(--soft);display:grid;place-items:center;overflow:hidden}
-.art svg{width:52px;height:52px}.card .b{flex:1;min-width:0}
-.row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.meta{font-size:13px;color:var(--mut);margin-top:2px}
-.club{font-size:13px;color:var(--mut);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hook{font-size:12px;color:var(--ink);margin-top:8px;line-height:1.4;opacity:.85}
-.foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12px}
-.st{text-transform:capitalize;font-weight:500}.st.ok{color:var(--ok)}.st.low{color:var(--low)}.st.end{color:var(--mut)}.st.up{color:var(--mut)}
-.bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--honey);transition:width .4s}
-.heart{border:0;background:none;cursor:pointer;padding:8px;margin:-4px;color:var(--mut);touch-action:manipulation;line-height:0}
-.heart.on{color:var(--honey-d)}
-.btn{border:0;border-radius:8px;padding:11px 16px;font:600 14px inherit;font-family:inherit;background:var(--honey);color:var(--ink);cursor:pointer;width:100%;touch-action:manipulation}
-.btn:active{filter:brightness(.96)}.btn.alt{background:var(--ink);color:var(--bg)}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
-.btn.s{width:auto;padding:6px 12px;font-size:13px}
-.btn-link{background:none;border:none;color:var(--mut);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;padding:4px}
-.icon{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;touch-action:manipulation;padding:0}
-.promo{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:24px 0;box-shadow:var(--sh)}
-.demo{font-size:11px;color:var(--mut);margin-bottom:16px;padding:8px 10px;background:var(--soft);border-radius:6px;border:1px dashed var(--line)}
-nav{display:flex;border-top:1px solid var(--line);background:var(--card);padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px))}
-nav button{flex:1;border:0;background:none;color:var(--mut);font:500 11px inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;min-height:52px;cursor:pointer;touch-action:manipulation}
-nav button.on{color:var(--ink);font-weight:600}nav button.on svg{color:var(--honey)}nav svg{width:22px;height:22px}
-.sheet{position:absolute;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;z-index:20}
-.sheet>.panel{background:var(--bg);width:100%;max-height:90%;overflow-y:auto;border-radius:16px 16px 0 0;padding:20px 20px 32px}
-.sheet{align-items:flex-end}.panel{max-width:560px;margin:0 auto}
-.hero{height:100px;border-radius:8px;background:var(--soft);display:grid;place-items:center;margin-bottom:16px}.hero svg{width:72px;height:72px}
-.block{margin:16px 0;padding:12px 0;border-top:1px solid var(--line)}
-.map{width:100%;height:auto;max-height:min(70vh,480px);border-radius:12px;border:1px solid var(--line);background:var(--card);display:block;box-shadow:var(--sh)}
-.mk{cursor:pointer}.bd{fill:#E6E1D8;stroke:#C9C2B8;stroke-width:.75}[data-theme=dark] .bd{fill:#3A3630;stroke:#4A453C}
-.gr{fill:var(--map-grass);opacity:.85}.lb{font-size:9px;text-anchor:middle;fill:var(--ink);font-weight:600;opacity:.75}.st{font-size:7.5px;fill:var(--mut);text-anchor:middle;font-weight:500}
-.zc{position:absolute;right:12px;top:12px;display:grid;gap:4px}.zc button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:17px;cursor:pointer;box-shadow:var(--sh)}
-.toast{position:absolute;left:50%;bottom:88px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:500;font-size:13px;white-space:nowrap;z-index:50;box-shadow:var(--sh)}
-label{display:block;font-weight:600;font-size:13px;margin:14px 0 6px}
-.qty{display:flex;gap:6px;align-items:center}
-a.btn{display:block;text-align:center;text-decoration:none}
-.mp{display:grid;gap:16px}
-.ad-full{position:fixed;inset:0;z-index:1000;background:#fff;color:#0f172a;display:flex;flex-direction:column;overflow:hidden;font-family:Inter,system-ui,sans-serif}
-.ad-full .ad-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));font-size:12px;color:#64748b;border-bottom:1px solid #e2e8f0;background:#fff;flex:none}
-.ad-full .ad-top .btn-link{color:#475569;text-decoration:none;font-weight:500}
-.ad-scroll{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:#fff}
-.oc-preview{flex:1;min-height:0;width:100%;max-width:1040px;margin:0 auto;padding:10px 16px 12px;display:flex;flex-direction:column;align-items:center;color:#0f172a}
-.oc-preview .oc-brand{display:flex;align-items:center;gap:10px;margin-bottom:6px;flex:none}
-.oc-preview .oc-brand img{width:40px;height:40px;object-fit:contain;flex:none}
-.oc-preview .oc-name{font-size:20px;font-weight:700;color:#2563eb;letter-spacing:-.02em}
-.oc-preview .oc-sponsored{font-size:14px;font-weight:600;color:#3b82f6;margin:0 0 10px;text-align:center;flex:none}
-.oc-preview .oc-frame{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
-.oc-preview .oc-hero-shot{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:8px;border:1px solid #e2e8f0;box-shadow:0 8px 28px rgba(37,99,235,.12)}
-.ad-foot{flex:none;padding:14px 20px 22px;padding-bottom:calc(22px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e2e8f0;box-shadow:0 -8px 24px rgba(15,23,42,.06)}
-.ad-foot .bar{height:4px;background:#e2e8f0;margin:0 0 10px;border-radius:2px}
-.ad-foot .bar i{background:#2563eb;border-radius:2px}
-.ad-foot .row{display:flex;justify-content:space-between;font-size:12px;color:#64748b;margin:0}
-.ad-foot .btn{margin-top:10px;background:#2563eb;color:#fff;border-radius:8px}
-.ad-foot .btn.ghost{border:1px solid #cbd5e1;color:#334155;background:#fff;margin-top:8px}
-.pin-on{filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}
-@media(min-width:900px){main{padding:24px 40px 48px}.mp{grid-template-columns:1.35fr 1fr;align-items:start}#list,.cards{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-content:start}#list>h2,#list>.mut,#list>p{grid-column:1/-1}.sheet{align-items:center;justify-content:center;padding:24px}.sheet>.panel{border-radius:16px;max-height:85vh}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body><div id="app"><main id="m"></main><nav id="nav"></nav><div id="ov"></div><div id="tt"></div></div>
-<script>
-const L={lawn:{n:'The Lawn'},amph:{n:'McIntire Amphitheatre'},rice:{n:'Rice Hall'},newc:{n:'Newcomb Hall'},clark:{n:'Clark Hall'},old:{n:'Old Dorms'}};
-const C=[
-{id:'gayner',n:'Gayner Family Sustainable Investment Fund',c:'Business',about:'Student-run fund focused on sustainable companies and hands-on investing.',opp:'First-years welcome — spring analyst apps are open.'},
-{id:'pancake',n:"Pancakes for Parkinson's",c:'Service',about:'Campus breakfasts that raise money for Parkinson\'s research.',opp:'Help at the next breakfast or join the spring fundraiser team.'},
-{id:'eng',n:'Hoos Build Engineering',c:'Engineering',about:'Weekly build nights for robots, apps, and hardware projects.',opp:'No experience needed — pick a team at the next meeting.'},
-{id:'mic',n:'Open Mic Society',c:'Arts',about:'Open nights for music, poetry, and comedy.',opp:'Sign up for a five-minute slot at the next show.'},
-{id:'tutor',n:'Study Buddies Peer Tutoring',c:'Service',about:'Upperclass tutors for intro courses, free for students.',opp:'Get a tutor or apply to tutor yourself.'},
-{id:'frisbee',n:'Hoos Ultimate',c:'Sports',about:'Casual and competitive ultimate — two practices a week on Grounds.',opp:'Come to this week\'s beginner-friendly pickup.'}];
-let G=[
-{id:1,item:'Candy',k:'candy',club:'gayner',loc:'lawn',time:'11:00–1:00',live:1,qty:9,tot:60,cat:'Food'},
-{id:2,item:'Pancakes',k:'pan',club:'pancake',loc:'amph',time:'9:00–11:30',live:1,qty:34,tot:80,cat:'Food'},
-{id:3,item:'Pizza',k:'pizza',club:'eng',loc:'rice',time:'12:00–2:00',live:1,qty:38,tot:60,cat:'Food'},
-{id:4,item:'Coffee',k:'cof',club:'mic',loc:'newc',time:'8:00–10:00',live:1,qty:25,tot:40,cat:'Drinks'},
-{id:5,item:'Notebooks',k:'note',club:'tutor',loc:'clark',time:'1:00–3:00',live:0,qty:50,tot:50,cat:'Gear'},
-{id:6,item:'T-shirts',k:'tee',club:'frisbee',loc:'lawn',time:'4:00–5:30',live:0,qty:75,tot:75,cat:'Gear'},
-{id:7,item:'Donuts',k:'don',club:'pancake',loc:'old',time:'10:00–12:00',live:1,qty:22,tot:36,cat:'Food'}];
-const S={tab:'home',start:'a',q:'',cat:'All',savedOnly:0,saved:new Set(),joined:new Set(),ints:new Set(),mode:'student',my:'eng',sheet:null,z:1,mg:null,wm:0,ad:null,bonus:0,dark:0};
-const $=s=>document.querySelector(s),cl=id=>C.find(c=>c.id===id),gv=id=>G.find(g=>g.id==id);
-const J='#1A1917',H='#E8A800';
-const IC={candy:`<defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF6B5B"/><stop offset="100%" stop-color="#C0392B"/></linearGradient></defs><path d="M8 24l-5-5v10zM40 24l5-5v10z" fill="${H}"/><ellipse cx="24" cy="24" rx="15" ry="11" fill="url(#cg)"/><path d="M15 16q9 8 0 16" stroke="#fff" stroke-width="2.5" fill="none" opacity=".9"/>`,
-pan:`<ellipse cx="24" cy="35" rx="18" ry="5" fill="#B8732A"/><ellipse cx="24" cy="28" rx="18" ry="5" fill="#F0C060"/><ellipse cx="24" cy="21" rx="18" ry="5" fill="#E8A030"/><ellipse cx="24" cy="14" rx="16" ry="4" fill="#FFF5E6"/><circle cx="24" cy="11" r="3" fill="#F5DEB3"/>`,
-pizza:`<path d="M24 44L5 10q19-9 38 0z" fill="#F5C542"/><path d="M5 10q19-9 38 0" stroke="#D49200" stroke-width="3" fill="none"/><circle cx="17" cy="18" r="3.5" fill="#C0392B"/><circle cx="28" cy="20" r="3" fill="#C0392B"/><circle cx="22" cy="30" r="3" fill="#8B4513"/><circle cx="32" cy="28" r="2.5" fill="#C0392B"/>`,
-cof:`<path d="M9 15h26v16a11 11 0 0 1-11 11h-4a11 11 0 0 1-11-11z" fill="#F5F0E4" stroke="${J}" stroke-width="2"/><path d="M35 19h4a6 6 0 0 1 0 12h-4" stroke="${J}" stroke-width="2.5" fill="none"/><rect x="11" y="17" width="22" height="6" rx="2" fill="#5C3D2E"/><ellipse cx="24" cy="17" rx="11" ry="3" fill="#3D2817"/>`,
-note:`<rect x="9" y="5" width="30" height="38" rx="3" fill="#4A7EB5"/><rect x="14" y="5" width="24" height="38" rx="2" fill="#FEFEFE"/><path d="M19 15h14M19 21h14M19 27h10" stroke="#94B5D8" stroke-width="2"/>`,
-tee:`<path d="M15 7L4 14l4 7 7-2v22h18V19l7 2 4-7L22 7q-3 4-14 0z" fill="${H}" stroke="#C98A00" stroke-width="1.5"/>`,
-don:`<circle cx="24" cy="24" r="18" fill="#C4823A"/><circle cx="24" cy="24" r="15" fill="#F4A5BC"/><circle cx="24" cy="24" r="6" fill="#FFF8E7"/><circle cx="24" cy="24" r="2.5" fill="#C0392B"/>`};
-const ic=k=>`<svg viewBox="0 0 48 48">${IC[k]}</svg>`;
-const bee=`<svg class="logo-bee" viewBox="0 0 48 40"><ellipse cx="17" cy="9" rx="5" ry="7" fill="#fff" stroke="${J}" stroke-width="1.5"/><ellipse cx="28" cy="8" rx="5" ry="7" fill="#fff" stroke="${J}" stroke-width="1.5"/><ellipse cx="24" cy="26" rx="13" ry="9" fill="${H}" stroke="${J}" stroke-width="2"/><path d="M18 18v16M26 17v18" stroke="${J}" stroke-width="3.5"/><circle cx="35" cy="24" r="3.5" fill="${J}"/></svg>`;
-const logo=`<div class="logo"><span>Free</span><span class="logo-mark">B</span>${bee}</div>`;
-const heart=on=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.7A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z"/></svg>`;
-const themeBtn=`<button type="button" class="icon" data-a="theme" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>`;
-const P={lawn:[210,172],amph:[118,188],rice:[68,52],newc:[202,288],clark:[302,192],old:[48,148]},ND=[44,328],ST={a:P.old,b:ND},walk=g=>{const f=ST[S.start],t=P[g.loc];return Math.max(1,Math.round(Math.hypot(t[0]-f[0],t[1]-f[1])/30))};
-const stat=g=>{if(g.fin||g.qty<=0)return['Gone','end'];if(!g.live)return['Starts '+g.time.split('–')[0],'up'];if(g.qty<=Math.max(5,g.tot*.2))return['Almost gone','low'];return[g.qty+' left','ok']};
-const wk=g=>walk(g)+' min walk';
-const card=g=>{const c=cl(g.club),[t,k]=stat(g);return`<article class="card" data-a="open" data-v="${g.id}"><div class="art">${ic(g.k)}</div><div class="b"><div class="row"><div><p class="eyebrow">${g.cat} · demo</p><h3>Free ${g.item.toLowerCase()}</h3></div><button type="button" class="heart ${S.saved.has(g.id)?'on':''}" data-a="save" data-v="${g.id}" aria-label="Save">${heart(S.saved.has(g.id))}</button></div><p class="club">${c.n}</p><p class="meta">${L[g.loc].n} · ${wk(g)} · ${g.time}</p><p class="hook">${c.opp}</p><div class="foot"><span class="st ${k}">${t}</span><span class="mut">Simulated</span></div></div></article>`};
-const list=()=>{const q=S.q.toLowerCase();let a=G.filter(g=>!g.fin&&(S.cat=='All'||g.cat==S.cat)&&(!S.savedOnly||S.saved.has(g.id))&&(!S.wm||walk(g)<=S.wm)&&(g.item+cl(g.club).n+L[g.loc].n).toLowerCase().includes(q)).sort((x,y)=>walk(x)-walk(y));
-const live=a.filter(g=>g.live&&g.qty>0),up=a.filter(g=>!g.live);
-return(live.length?live.map(card).join(''):'<p class="mut">Nothing matches right now.</p>')+(up.length?`<h2>Later today</h2>`+up.map(card).join(''):'')};
-const ads=()=>S.bonus?`<div class="promo"><p class="eyebrow">Early alerts</p><h3 style="margin:0">You\'re on the early list</h3><p class="sm mut" style="margin-top:6px">New drops show up here first tomorrow.</p></div>`:`<div class="promo"><p class="eyebrow">Sponsored · optional</p><h3 style="margin:0">15-second spot for early alerts</h3><p class="sm mut" style="margin-top:6px">Skip anytime — FreeB works the same without it.</p><button type="button" class="btn s" style="margin-top:12px" data-a="ad">Watch sponsor</button></div>`;
-function home(){return`<header class="hdr">${logo}<div class="hdr-r"><div class="seg"><button type="button" class="${S.start=='a'?'on':''}" data-a="start" data-v="a">Old Dorms</button><button type="button" class="${S.start=='b'?'on':''}" data-a="start" data-v="b">New Dorms</button></div>${themeBtn}</div></header>
-<p class="demo">Simulated demo — giveaways and quantities are for class presentation only.</p>
-<h1>Free on Grounds today</h1><p class="mut">Clubs posting food, drinks, and gear near you.</p>
-<div class="search"><input id="q" placeholder="Search item, club, or place" value="${S.q}"></div>
-<div class="filters">${['All','Food','Drinks','Gear'].map(c=>`<button type="button" class="chip ${S.cat==c?'on':''}" data-a="cat" data-v="${c}">${c}</button>`).join('')}<button type="button" class="chip ${S.savedOnly?'on':''}" data-a="sv">Saved (${S.saved.size})</button></div>
-<div class="filters"><span class="sm mut">Walk under</span>${[5,10,15,20].map(m=>`<button type="button" class="chip ${S.wm==m?'on':''}" data-a="wm" data-v="${m}">${m} min</button>`).join('')}</div>
-<div id="list">${list()}</div>${ads()}`}
-const GM={lawn:'The Lawn, University of Virginia, Charlottesville, VA',amph:'McIntire Amphitheatre, 170 Rugby Rd, Charlottesville, VA',rice:"Rice Hall, 85 Engineer's Way, Charlottesville, VA",newc:'Newcomb Hall, 170 Rugby Rd, Charlottesville, VA',clark:'Clark Hall, McCormick Rd, Charlottesville, VA',old:'Dabney House, Alderman Rd, Charlottesville, VA'};
-function rd(d,w,edge){return`<path d="${d}" stroke="${edge}" stroke-width="${w+6}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="#fff" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>`}
-function map2(){const W=420,H=480,z=S.z,w=W/z,h=H/z,sg=S.mg?gv(S.mg):null,sp=ST[S.start],f=sg?P[sg.loc]:[210,185],vx=Math.max(0,Math.min(W-w,f[0]-w/2)),vy=Math.max(0,Math.min(H-h,f[1]-h/2));
-const bd=(k,a,b,r=3)=>`<rect x="${P[k][0]-a/2}" y="${P[k][1]-b/2}" width="${a}" height="${b}" rx="${r}" class="bd"/>`,lb=(x,y,t,s=9)=>`<text x="${x}" y="${y}" class="lb" font-size="${s}">${t}</text>`,dc=([x,y],n=3)=>Array.from({length:n},(_,i)=>`<rect x="${x-24+i*24}" y="${y}" width="20" height="15" rx="2" class="bd"/>`).join('');
-const roads=[rd('M16 6L16 474',11,'#C5C0B8'),rd('M16 112L210 88',9,'#C5C0B8'),rd('M118 112L118 360',9,'#C5C0B8'),rd('M118 112L308 138',9,'#C5C0B8'),rd('M308 86L308 468',9,'#C5C0B8'),rd('M16 352L404 322',9,'#C5C0B8'),rd('M210 172L210 292',6,'#D8D4CC')].join('');
-const walks=['M48 148L118 188L210 172','M44 328L118 280L202 288','M68 52L118 112'].map(d=>`<path d="${d}" stroke="#B8A88E" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="6 8" opacity=".55"/>`).join('');
-const lawn=`<rect x="188" y="98" width="44" height="168" rx="6" class="gr"/>${[0,1,2,3,4,5].map(i=>`<path d="M196 ${108+i*26}L224 ${108+i*26}" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>`).join('')}`;
-const act=G.filter(g=>!g.fin&&g.qty>0),mk=act.map(g=>{const n=act.filter(x=>x.loc==g.loc),i=n.indexOf(g),px=P[g.loc][0]+i*28-(n.length-1)*14,py=P[g.loc][1]-32,on=S.mg==g.id;return`<g class="mk ${on?'pin-on':''}" data-a="mk" data-v="${g.id}" opacity="${g.live?1:.55}"><circle cx="${px}" cy="${py}" r="${on?18:14}" fill="${g.live?H:'#D4CFC4'}" stroke="#fff" stroke-width="3"/><circle cx="${px}" cy="${py}" r="${on?6:5}" fill="${g.live?'#1A1917':'#8A8578'}"/><g transform="translate(${px-9},${py-26}) scale(0.38)">${IC[g.k]}</g></g>`}).join('');
-const svg=`<rect width="420" height="480" fill="var(--map-bg)"/><ellipse cx="36" cy="195" rx="34" ry="52" class="gr"/><ellipse cx="372" cy="395" rx="46" ry="36" class="gr"/><ellipse cx="330" cy="90" rx="28" ry="22" class="gr"/>${roads}${walks}${lawn}<circle cx="210" cy="86" r="15" fill="#F5F2EC" stroke="#C9C2B8"/><circle cx="210" cy="86" r="7" fill="#E0DAD0"/>${lb(210,68,'Rotunda',10)}${lb(210,176,'The Lawn')}${bd('newc',40,22,4)}${lb(P.newc[0],P.newc[1]+24,'Newcomb')}${bd('rice',46,28)}${lb(P.rice[0],P.rice[1]-14,'Rice Hall')}${bd('clark',30,20)}${lb(P.clark[0],P.clark[1]+22,'Clark Hall')}${bd('lawn',18,14,2)}<path d="M${P.amph[0]-18} ${P.amph[1]+8}A18 18 0 0 1 ${P.amph[0]+18} ${P.amph[1]+8}Z" class="bd"/>${lb(P.amph[0],P.amph[1]+32,'Amphitheatre',8)}${dc(P.old)}${lb(P.old[0],P.old[1]+28,'Old Dorms',8)}${dc(ND)}${lb(ND[0],ND[1]+28,'New Dorms',8)}<text transform="translate(106 262) rotate(-90)" class="st">McCormick Rd</text><text transform="translate(6 266) rotate(-90)" class="st">Emmet St</text><text transform="translate(322 288) rotate(-74)" class="st">Rugby Rd</text><text transform="translate(338 336)" class="st">University Ave</text><text transform="translate(70 272) rotate(-56)" class="st">Alderman Rd</text>${sg?`<path d="M${sp[0]} ${sp[1]}L${P[sg.loc][0]} ${P[sg.loc][1]}" stroke="#0A84FF" stroke-width="4" stroke-linecap="round" fill="none"/><text x="${P[sg.loc][0]}" y="${P[sg.loc][1]-48}" class="lb" font-size="10">${walk(sg)} min walk</text>`:''}<circle cx="${sp[0]}" cy="${sp[1]}" r="16" fill="#0A84FF" opacity=".18"/><circle cx="${sp[0]}" cy="${sp[1]}" r="7" fill="#0A84FF" stroke="#fff" stroke-width="2.5"/>${lb(sp[0],sp[1]+24,'You',9)}${mk}`;
-let pn;if(sg){const c=cl(sg.club),[t,k]=stat(sg),o=S.start=='a'?'Dabney House, Charlottesville, VA':'Gooch/Dillard Residence Hall, Charlottesville, VA';pn=`<div><div class="panel" data-a="stay"><div class="row"><h3>Free ${sg.item.toLowerCase()}</h3><span class="st ${k}">${t}</span></div><p class="sm mut">${c.n}</p><p class="sm" style="margin:8px 0">${L[sg.loc].n} · ${sg.time}<br>${walk(sg)} min walk (~${(walk(sg)*.05).toFixed(1)} mi est.)</p><p class="hook">${c.opp}</p><p class="sm mut">Simulated giveaway</p><a class="btn" style="margin-top:12px" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=${encodeURIComponent(o)}&destination=${encodeURIComponent(GM[sg.loc])}">Walking directions</a><button type="button" class="btn alt" style="margin-top:8px" data-a="club" data-v="${c.id}">About ${c.n.split(' ')[0]}…</button></div></div>`}else pn=`<h3 style="margin-bottom:10px">Live nearby</h3>`+(act.filter(g=>g.live).sort((a,b)=>walk(a)-walk(b)).map(card).join('')||'<p class="mut">Nothing live right now.</p>');
-return`<header class="hdr">${logo}<div class="hdr-r">${themeBtn}</div></header><h1>Map</h1><p class="mut sm">Tap a pin. Estimates only — demo data.</p><div class="mp"><div><div style="position:relative"><svg class="map" viewBox="${vx} ${vy} ${w} ${h}" role="img" aria-label="Simplified UVA Grounds map">${svg}</svg><div class="zc"><button type="button" data-a="z" data-v="1" aria-label="Zoom in">+</button><button type="button" data-a="z" data-v="-1" aria-label="Zoom out">−</button><button type="button" data-a="zr" aria-label="Reset">⟲</button></div></div></div><div>${pn}</div></div>`}
-function disc(){const ints=['Service','Business','Engineering','Arts','Sports'];
-const cs=C.filter(c=>!S.ints.size||S.ints.has(c.c)).sort((a,b)=>G.filter(g=>g.club==b.id&&!g.fin).length-G.filter(g=>g.club==a.id&&!g.fin).length);
-return`<header class="hdr">${logo}<div class="hdr-r">${themeBtn}</div></header><h1>Clubs</h1><p class="mut">Filter by interest. Giveaways are how a lot of people find groups.</p><div class="filters">${ints.map(i=>`<button type="button" class="chip ${S.ints.has(i)?'on':''}" data-a="int" data-v="${i}">${i}</button>`).join('')}</div><div class="cards">${cs.map(c=>{const g=G.find(g=>g.club==c.id&&!g.fin);return`<article class="card" data-a="club" data-v="${c.id}" style="display:block"><div class="row"><h3>${c.n}</h3><span class="sm mut">${c.c}</span></div><p class="sm mut" style="margin:6px 0">${c.about}</p>${g?`<p class="sm">Demo: free <b>${g.item.toLowerCase()}</b> at ${L[g.loc].n}, ${g.time}</p>`:'<p class="sm mut">No giveaway listed today</p>'}${S.joined.has(c.id)?'<p class="st ok" style="margin-top:8px">Following</p>':''}</article>`}).join('')||'<p class="mut">No clubs in this filter.</p>'}</div>`}
-function host(){const seg=`<div class="seg" style="margin:16px 0"><button type="button" class="${S.mode=='student'?'on':''}" data-a="mode" data-v="student">Student</button><button type="button" class="${S.mode=='leader'?'on':''}" data-a="mode" data-v="leader">Club leader</button></div>`;
-if(S.mode=='student')return`<header class="hdr">${logo}<div class="hdr-r">${themeBtn}</div></header><h1>Host</h1><p class="mut">Club leaders can post giveaways and update stock in real time.</p>${seg}`;
-const mine=G.filter(g=>g.club==S.my);
-return`<header class="hdr">${logo}<div class="hdr-r">${themeBtn}</div></header><h1>Dashboard</h1>${seg}<label>Your club</label><select id="my" data-a="my">${C.map(c=>`<option value="${c.id}" ${c.id==S.my?'selected':''}>${c.n}</option>`).join('')}</select>
-<h2>Active posts</h2>${mine.map(g=>{const[t,k]=stat(g);return`<article class="card" style="display:block;cursor:default"><div class="row"><h3>${g.item}</h3><span class="st ${k}">${t}</span></div><p class="meta">${L[g.loc].n} · ${g.time}</p><div class="bar"><i style="width:${g.fin?0:g.qty/g.tot*100}%"></i></div><div class="row" style="margin-top:12px"><div class="qty"><button type="button" class="btn alt s" data-a="q" data-v="${g.id}:-5">−5</button><button type="button" class="btn alt s" data-a="q" data-v="${g.id}:-1">−1</button><button type="button" class="btn alt s" data-a="q" data-v="${g.id}:1">+1</button></div>${g.fin?'<span class="sm mut">Ended</span>':`<button type="button" class="btn ghost s" data-a="fin" data-v="${g.id}">End post</button>`}</div></article>`}).join('')||'<p class="mut">No posts yet.</p>'}
-<h2>New post</h2><label>Item</label><input id="f-i" placeholder="Bagels"><label>Location</label><select id="f-l">${Object.entries(L).map(([k,l])=>`<option value="${k}">${l.n}</option>`).join('')}</select><label>Quantity</label><input id="f-q" type="number" value="30" min="1"><label>Hours</label><input id="f-t" value="Now–2:00"><label>Category</label><select id="f-c"><option>Food</option><option>Drinks</option><option>Gear</option></select><button type="button" class="btn" style="margin-top:16px" data-a="post">Publish</button>`}
-function occlusaAd(){const done=!S.ad.t,pct=(15-(S.ad.t||0))/15*100;return`<div class="ad-full" data-a="stay"><div class="ad-top"><span>Sponsored · optional</span><button type="button" class="btn-link" data-a="adx">${done?'Close':'Skip'}</button></div><div class="ad-scroll"><div class="oc-preview"><div class="oc-brand"><img src="assets/occlusa-logo.png" width="40" height="40" alt=""><span class="oc-name">Occlusa</span></div><p class="oc-sponsored">The next generation of dental software.</p><div class="oc-frame"><img class="oc-hero-shot" src="assets/occlusa-hero.png" width="1024" height="528" alt="Occlusa homepage — occlusadental.com" decoding="sync"></div></div></div><div class="ad-foot"><div class="bar"><i style="width:${pct}%;transition:width 1s linear"></i></div><p class="row"><span>${done?'Finished — back to FreeB':'About '+S.ad.t+'s'}</span><span>Early alerts unlock when complete</span></p><a class="btn" href="https://occlusadental.com/" target="_blank" rel="noopener sponsored">Learn more</a><button type="button" class="btn ghost" data-a="adx">${done?'Continue to FreeB':'Close early'}</button></div></div>`}
-let lt='home';function render(){const m=$('#m'),st=m.scrollTop;m.innerHTML={home,map:map2,disc,host}[S.tab]();m.scrollTop=lt==S.tab?st:0;lt=S.tab;
-const I={home:'<path d="M3 11l9-8 9 8v10H3z"/>',map:'<path d="M9 3L3 5v16l6-2 6 2 6-2V3l-6 2z"/><path d="M9 3v16M15 5v16"/>',disc:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',host:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 13h18"/>'},N={home:'Home',map:'Map',disc:'Discover',host:'Host'};
-$('#nav').innerHTML=Object.keys(N).map(k=>`<button type="button" class="${S.tab==k?'on':''}" data-a="tab" data-v="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${I[k]}</svg>${N[k]}</button>`).join('');sheet()}
-function sheet(){const o=$('#ov');if(S.ad){o.innerHTML=occlusaAd();return}
-const s=S.sheet;if(!s){o.innerHTML='';return}
-if(s.t=='g'){const g=gv(s.id),c=cl(g.club),[t,k]=stat(g);o.innerHTML=`<div class="sheet" data-a="close"><div class="panel" data-a="stay"><div class="hero">${ic(g.k)}</div><div class="row"><h1 style="margin:0;font-size:22px">Free ${g.item.toLowerCase()}</h1><button type="button" class="heart ${S.saved.has(g.id)?'on':''}" data-a="save" data-v="${g.id}">${heart(S.saved.has(g.id))}</button></div><p class="mut">${c.n}</p><div class="foot" style="border:0;padding-top:6px"><span class="st ${k}">${t}</span><span>${g.time}</span></div><div class="bar"><i style="width:${g.fin?0:g.qty/g.tot*100}%"></i></div><p class="sm mut">${g.qty} of ${g.tot} left · simulated</p><p class="meta" style="margin-top:12px">${L[g.loc].n} · ${wk(g)}</p><div class="block"><p class="eyebrow">Why this exists</p><p class="sm">${c.opp}</p></div><div class="block"><p class="eyebrow">About the club</p><p class="sm mut">${c.about}</p></div><button type="button" class="btn" data-a="club" data-v="${c.id}">Club profile</button></div></div>`}
-else{const c=cl(s.id),gs=G.filter(g=>g.club==c.id&&!g.fin);o.innerHTML=`<div class="sheet" data-a="close"><div class="panel" data-a="stay"><p class="eyebrow">${c.c}</p><h1 style="font-size:22px">${c.n}</h1><p class="mut" style="margin-top:8px">${c.about}</p><div class="block"><p class="eyebrow">Get involved</p><p class="sm">${c.opp}</p></div>${gs.length?`<h3>Demo giveaways</h3>`+gs.map(g=>`<p class="sm" style="margin-bottom:6px"><b>${g.item}</b> · ${L[g.loc].n}, ${g.time}</p>`).join(''):''}<button type="button" class="btn ${S.joined.has(c.id)?'ghost':''}" style="margin-top:16px" data-a="join" data-v="${c.id}">${S.joined.has(c.id)?'Unfollow':'Follow club'}</button></div></div>`}}
-function closeAd(notify){S.ad=null;clearInterval(window.iv);if(notify!==0)toast(notify||'Back to FreeB');sheet();render()}
-let tm;function toast(t){$('#tt').innerHTML=`<div class="toast">${t}</div>`;clearTimeout(tm);tm=setTimeout(()=>$('#tt').innerHTML='',2400)}
-const tog=(s,v)=>s.has(v)?s.delete(v):s.add(v);
-document.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a,v=a.dataset.v;if(k=='stay')return;e.stopPropagation();
-if(k=='tab'){S.tab=v;S.sheet=null}else if(k=='start')S.start=v;else if(k=='cat'){S.cat=v}else if(k=='sv')S.savedOnly=!S.savedOnly;
-else if(k=='save'){tog(S.saved,+v)}else if(k=='open')S.sheet={t:'g',id:+v};else if(k=='club')S.sheet={t:'c',id:v};else if(k=='close')S.sheet=null;
-else if(k=='join'){tog(S.joined,v);toast(S.joined.has(v)?'Following':'Unfollowed')}else if(k=='int')tog(S.ints,v);else if(k=='mk')S.mg=+v;
-else if(k=='z')S.z=Math.max(1,Math.min(3,S.z+ +v));else if(k=='zr'){S.z=1;S.mg=null}else if(k=='wm')S.wm=S.wm==+v?0:+v;
-else if(k=='mode')S.mode=v;else if(k=='theme'){S.dark=1-S.dark;document.documentElement.dataset.theme=S.dark?'dark':'light'}
-else if(k=='q'){const[i,d]=v.split(':'),g=gv(i);g.qty=Math.max(0,Math.min(g.tot,g.qty+ +d))}
-else if(k=='fin'){gv(v).fin=1;toast('Removed from Home')}
-else if(k=='post'){const it=$('#f-i').value.trim();if(!it)return toast('Name the item first');const n=Math.max(1,+$('#f-q').value||1);G.unshift({id:Date.now(),item:it,k:{Food:'pizza',Drinks:'cof',Gear:'tee'}[$('#f-c').value],club:S.my,loc:$('#f-l').value,time:$('#f-t').value||'Now',live:1,qty:n,tot:n,cat:$('#f-c').value});toast('Live on Home')}
-else if(k=='ad'){S.ad={t:15};clearInterval(window.iv);window.iv=setInterval(()=>{if(!S.ad)return;S.ad.t--;sheet();if(S.ad.t<=0){S.bonus=1;setTimeout(()=>closeAd('Early alerts on'),600)}},1000);sheet()}
-else if(k=='adx')closeAd();
-render()});
-document.addEventListener('input',e=>{if(e.target.id=='q'){S.q=e.target.value;$('#list').innerHTML=list()}});
-document.addEventListener('change',e=>{if(e.target.id=='my'){S.my=e.target.value;render()}});
-render();
-</script></body></html>
+<title>FreeB · UVA campus events</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <main id="m"></main>
+  <nav id="nav"></nav>
+  <div id="ov"></div>
+  <div id="tt"></div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="app.js"></script>
+</body>
+</html>
